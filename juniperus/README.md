@@ -187,8 +187,9 @@ uv run python scripts/05_publish_hf.py
 ```
 
 Requiere `hf auth login` o `HF_TOKEN` con scope de escritura. `--with-dataset`
-también refresca el dataset. La model card fuente es
-[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+también refresca el dataset y su card. Las cards fuente son
+[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) y
+[`docs/DATASET_CARD.md`](docs/DATASET_CARD.md).
 
 ## Decisiones
 

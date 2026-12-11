@@ -228,7 +228,8 @@ uv run python scripts/05_publish_hf.py
 
 El script sube la model card (`docs/MODEL_CARD.md`), el adapter, el GGUF, el
 manifest, el training metadata sanitizado y el reporte de evaluación. El
-dataset ya está publicado; `--with-dataset` lo refresca si cambió.
+dataset ya está publicado; `--with-dataset` refresca los splits y la dataset
+card (`docs/DATASET_CARD.md`) si cambiaron.
 
 La model card debe incluir métricas reales del GGUF. No publiques el reporte de
 3 ejemplos (`llama-smoke`) como si fuera el bench completo.

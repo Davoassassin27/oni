@@ -160,9 +160,10 @@ def publish_model(
     print(f"model published: https://huggingface.co/{MODEL_REPO}")
 
 
-def publish_dataset(api: HfApi, dataset_dir: Path, dry_run: bool) -> None:
+def publish_dataset(api: HfApi, dataset_dir: Path, dataset_card: Path, dry_run: bool) -> None:
     files = ["train.jsonl", "val.jsonl", "test.jsonl", "manifest.json", "intent.schema.json"]
     plan = [_plan(dataset_dir / name, name) for name in files if (dataset_dir / name).is_file()]
+    plan.append(_plan(dataset_card, "README.md"))
     print(f"\ndataset repo: {DATASET_REPO}")
     for item in plan:
         print(f"  {item['pretty']:>9}  {item['source']} -> {item['target']}")
@@ -177,6 +178,14 @@ def publish_dataset(api: HfApi, dataset_dir: Path, dry_run: bool) -> None:
         repo_type="dataset",
         allow_patterns=files,
         commit_message="Refresh Juniperus Router Dataset v1",
+    )
+    _upload_file(
+        api,
+        dataset_card,
+        DATASET_REPO,
+        "README.md",
+        "dataset",
+        "Update dataset card",
     )
     print(f"dataset published: https://huggingface.co/datasets/{DATASET_REPO}")
 
@@ -194,6 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--eval-dir", type=Path, default=Path("reports/llama-v1"))
     parser.add_argument("--license-file", type=Path, default=Path("../LICENSE"))
     parser.add_argument("--dataset-dir", type=Path, default=Path("data/processed"))
+    parser.add_argument("--dataset-card", type=Path, default=Path("docs/DATASET_CARD.md"))
     parser.add_argument("--with-dataset", action="store_true")
     parser.add_argument("--skip-model", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -212,6 +222,9 @@ def main(argv: list[str] | None = None) -> int:
         if not path.exists() and not (args.skip_model or label == "model card"):
             print(f"missing {label}: {path}", file=sys.stderr)
             return 2
+    if args.with_dataset and not args.dataset_card.is_file():
+        print(f"missing dataset card: {args.dataset_card}", file=sys.stderr)
+        return 2
 
     if not args.dry_run:
         api = HfApi(token=args.token)
@@ -240,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
         )
     if args.with_dataset:
-        publish_dataset(api, args.dataset_dir, args.dry_run)
+        publish_dataset(api, args.dataset_dir, args.dataset_card, args.dry_run)
     return 0
 
 

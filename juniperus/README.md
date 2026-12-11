@@ -28,10 +28,14 @@ PWA / TUI / CLI ──► POST /api/router/route ──► oni-daemon
 | Sidecar HTTP `/route` | listo |
 | Fallback determinístico en Oni | listo; ~74% intent accuracy en el test set |
 | Integración Oni (`/api/router/route`, `oni route`, TUI `:`) | lista |
-| Artefacto `juniperus-v1.gguf` | **no se commitea**; se genera con el pipeline |
+| Artefacto v1 (LoRA + Q4_K_M) | publicado en [Hugging Face](https://huggingface.co/Davoassassin27/juniperus-router) |
 
-El dataset y los pesos están en `.gitignore`. El repo guarda el contrato, los
-scripts y los tests; el modelo se reproduce con los comandos de abajo.
+El dataset sintético está publicado en
+[Davoassassin27/juniperus-router-dataset](https://huggingface.co/datasets/Davoassassin27/juniperus-router-dataset)
+y los pesos v1 (LoRA + GGUF) en
+[Davoassassin27/juniperus-router](https://huggingface.co/Davoassassin27/juniperus-router).
+Los artefactos locales siguen en `.gitignore`; el pipeline completo se reproduce
+con los comandos de abajo.
 
 ## Quickstart sin GPU
 
@@ -143,7 +147,7 @@ juniperus/
 │   ├── runtime.py              # llama.cpp, transformers, mock, oráculo
 │   ├── server.py               # sidecar HTTP
 │   └── cli.py                  # `juniperus <cmd>`
-├── scripts/01..04              # entrypoints del pipeline
+├── scripts/01..05              # dataset, train, export, eval, publish
 ├── tests/                      # contrato, dataset, runtime, server, bench
 ├── data/                       # generado (gitignored)
 ├── models/                     # adapters/GGUF (gitignored)
@@ -158,15 +162,33 @@ Sobre el test set sintético (190 ejemplos):
 |---|---:|---:|---:|---:|
 | `oracle` (harness) | 100% | 100% | 100% | 0 ms |
 | `mock` (reglas) | 73.7% | 73.7% | 100% | 0.04 ms |
+| **Juniperus v1 Q4_K_M** | **89.5%** | **85.3%** | **100%** | **3,447 ms** |
 
 El `oracle` valida el harness, no el modelo. El `mock` es el fallback real de
-Oni cuando el SLM no está: por eso importa que sea conservador y que nunca
-proponga `main_direct`.
+Oni cuando el SLM no está. El v1 supera al mock en intención (89.5% vs 73.7%) y
+exact match (85.3% vs 73.7%). Tiene 4 violaciones de seguridad en el test: son
+acciones de tarea sin `task_ref`, que Oni degrada a `needs_human`; no se
+ejecutan. El reporte completo está en `reports/llama-v1` localmente y en la
+model card de Hugging Face.
 
 El bench del SLM se corre con `--engine llama` o `--engine transformers` y deja
 `report.md` + `report.json` con matriz de confusión, accuracy por campo y
 muestras de fallas. Si `llama-cpp-python` no carga en tu plataforma,
 `scripts/04b_eval_server.py` evalúa el GGUF contra `llama-server` por HTTP.
+
+## Publicación
+
+El adapter, el GGUF y la model card se publican en Hugging Face:
+
+```bash
+uv sync --extra publish
+uv run python scripts/05_publish_hf.py --dry-run
+uv run python scripts/05_publish_hf.py
+```
+
+Requiere `hf auth login` o `HF_TOKEN` con scope de escritura. `--with-dataset`
+también refresca el dataset. La model card fuente es
+[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
 ## Decisiones
 
@@ -185,6 +207,8 @@ muestras de fallas. Si `llama-cpp-python` no carga en tu plataforma,
 
 - El dataset es sintético y bilingüe (es/en), con proyectos y tareas ficticias.
   El modelo puede fallar con jerga muy específica de un repo.
+- El v1 es un run chico en CPU (200 updates, 512 ejemplos, max_seq 768); no es
+  un modelo de producción. La model card publica las métricas reales.
 - `branch_name` es una sugerencia: Oni genera la rama real con el id de tarea.
 - La calidad del SLM depende del entrenamiento; el fallback determinístico no
   reemplaza un modelo entrenado.
@@ -193,5 +217,5 @@ muestras de fallas. Si `llama-cpp-python` no carga en tu plataforma,
 ## Licencia
 
 El código del router sigue la licencia del repo Oni (MIT). El modelo base
-Qwen2.5-0.5B-Instruct es Apache-2.0. Pesos y datasets generados no se
-distribuyen en este repo.
+Qwen2.5-0.5B-Instruct es Apache-2.0. Los pesos y datasets se publican en
+Hugging Face; no se commitean en este repo.

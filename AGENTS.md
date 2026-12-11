@@ -53,6 +53,7 @@ uv run juniperus dataset --mode offline --count 1600
 uv run --extra train juniperus train --dry-run
 uv run juniperus eval --engine oracle
 uv run juniperus serve --backend mock --port 7767
+uv run --extra publish python scripts/05_publish_hf.py --dry-run
 ```
 
 The PWA is embedded into the daemon at compile time, so run `npm run build`
@@ -144,8 +145,7 @@ stop the process first or run `oni-daemon\target\debug\oni-daemon.exe` directly.
   probe wrote files outside the worktree with absolute paths and `..`, and Oni
   did not see them in the diff. Use a container, WSL or VM with restricted
   permissions for untrusted agents. Design: `docs/SANDBOX.md`.
-- Juniperus: the contract, dataset pipeline, training, export and bench are
-  implemented and tested, but the trained GGUF is not committed (weights are
-  ignored). The deterministic fallback is the production path until a model is
-  measured in shadow mode. Router decisions are preview-only; the PWA does not
-  apply them yet.
+- Juniperus: the v1 LoRA adapter and Q4_K_M GGUF are published on Hugging Face;
+  local weights/datasets remain gitignored. The deterministic fallback is still
+  the default until the model is measured in shadow mode. Router decisions are
+  preview-only; the PWA does not apply them yet.

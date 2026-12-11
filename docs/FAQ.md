@@ -59,8 +59,9 @@ See [`SECURITY.md`](../SECURITY.md).
 
 An optional local SLM router. It turns a natural-language command into a
 structured intent preview. It never executes actions. The contract, dataset and
-training pipeline are in [`juniperus/`](../juniperus/). The release does not
-include trained weights; the deterministic fallback works without them.
+training pipeline are in [`juniperus/`](../juniperus/). The v1 LoRA adapter and
+Q4_K_M GGUF are published on Hugging Face; the deterministic fallback works
+without them.
 
 ### Why JSON persistence instead of SQLite?
 

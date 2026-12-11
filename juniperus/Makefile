@@ -1,4 +1,4 @@
-.PHONY: setup setup-llm dataset dataset-offline train train-smoke export eval demo test lint doctor serve
+.PHONY: setup setup-llm dataset dataset-offline train train-smoke export publish eval demo test lint doctor serve
 
 setup:
 	uv venv --python 3.11
@@ -24,6 +24,10 @@ train-smoke:
 
 export:
 	uv run --extra train python scripts/03_export_gguf.py
+
+# Requiere `hf auth login` o HF_TOKEN. Dry-run primero.
+publish:
+	uv run --extra publish python scripts/05_publish_hf.py --dry-run
 
 eval:
 	uv run python scripts/04_eval_bench.py --engine auto

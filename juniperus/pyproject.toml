@@ -23,6 +23,8 @@ train = [
 llm = ["llama-cpp-python>=0.2.70"]
 # Fast LoRA training on a CUDA GPU. The CPU path only needs the `train` extra.
 gpu = ["unsloth>=2024.4"]
+# Publishing the adapter, GGUF and model card to Hugging Face.
+publish = ["huggingface_hub>=0.23"]
 dev = [
     "pytest>=8.1.0",
     "ruff>=0.4.0",

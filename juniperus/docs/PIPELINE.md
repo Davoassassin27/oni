@@ -212,7 +212,28 @@ Sobre 190 ejemplos de test:
 El oracle valida el harness. El mock es el fallback real y el piso que el SLM
 debe superar.
 
-## 5. Troubleshooting
+## 5. Publicación en Hugging Face
+
+El dataset y los pesos v1 se publican como artefactos públicos:
+
+- Modelo, adapter y GGUF: `Davoassassin27/juniperus-router`.
+- Dataset: `Davoassassin27/juniperus-router-dataset`.
+
+```bash
+uv sync --extra publish
+hf auth login                 # o exportá HF_TOKEN con scope write
+uv run python scripts/05_publish_hf.py --dry-run
+uv run python scripts/05_publish_hf.py
+```
+
+El script sube la model card (`docs/MODEL_CARD.md`), el adapter, el GGUF, el
+manifest, el training metadata sanitizado y el reporte de evaluación. El
+dataset ya está publicado; `--with-dataset` lo refresca si cambió.
+
+La model card debe incluir métricas reales del GGUF. No publiques el reporte de
+3 ejemplos (`llama-smoke`) como si fuera el bench completo.
+
+## 6. Troubleshooting
 
 | Síntoma | Causa / solución |
 |---|---|
@@ -225,7 +246,7 @@ debe superar.
 | El modelo emite markdown | El runtime lo limpia; si persiste, revisá el system prompt y reentrená con más ejemplos. |
 | El modelo inventa proyectos | El contrato no lo impide. Revisar `project_ref` y agregar ejemplos negativos. |
 
-## 6. Reproducibilidad
+## 7. Reproducibilidad
 
 - Semilla default: 42 (dataset, split, training).
 - `manifest.json` incluye hashes de train/val/test.

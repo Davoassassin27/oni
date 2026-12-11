@@ -199,12 +199,12 @@ oni route "merge the pricing task"
 
 The deterministic Rust fallback answers when the sidecar is missing or fails
 (`source: fallback`). The contract, dataset, LoRA/GGUF pipeline, sidecar and
-bench live in [`juniperus/`](juniperus/). The release does not include trained
-weights.
+bench live in [`juniperus/`](juniperus/). The v1 LoRA adapter and Q4_K_M GGUF
+are published on Hugging Face.
 
 Published artifacts:
 
-- Model card and reference router: [Davoassassin27/juniperus-router](https://huggingface.co/Davoassassin27/juniperus-router)
+- Model card, adapter and GGUF: [Davoassassin27/juniperus-router](https://huggingface.co/Davoassassin27/juniperus-router)
 - Dataset (1,905 examples): [Davoassassin27/juniperus-router-dataset](https://huggingface.co/datasets/Davoassassin27/juniperus-router-dataset)
 - Collection: [Juniperus Router](https://huggingface.co/collections/Davoassassin27/juniperus-router-6b061e505554c506ffb52e2c)
 
@@ -239,7 +239,7 @@ a CLI, a TUI and a desktop/mobile PWA.
 | OpenCode preset | exercised end-to-end |
 | Claude Code preset | implemented, not yet exercised |
 | PWA / TUI / CLI | working |
-| Juniperus contract, fallback, pipeline | working; trained GGUF not shipped |
+| Juniperus contract, fallback, pipeline | working; v1 adapter + GGUF published |
 | Sandbox | design documented; host execution only |
 | CI | Linux checks + fake-agent smoke; no Windows/macOS matrix yet |
 
@@ -249,8 +249,9 @@ Known gaps:
   not yet tested.
 - Worktrees are Git isolation, not a filesystem sandbox. See
   [`docs/SANDBOX.md`](docs/SANDBOX.md).
-- Juniperus ships the contract, mock/rules, pipeline, sidecar and fallback; it
-  does not ship trained GGUF weights.
+- Juniperus v1 is a small CPU-trained model; its synthetic benchmark is not a
+  claim of production quality. The deterministic fallback remains the default
+  when the sidecar is unavailable.
 - PWA installation over LAN requires HTTPS (Tailscale Serve or a TLS proxy).
 - No push notifications, PTY or SQLite yet.
 
@@ -273,6 +274,7 @@ issues and pull requests in English or Spanish are welcome.
 | [`docs/FAQ.md`](docs/FAQ.md) | Short answers to the questions people ask first. |
 | [`ROADMAP.md`](ROADMAP.md) | What is next, and what is deliberately out of scope. |
 | [`juniperus/docs/CONTRACT.md`](juniperus/docs/CONTRACT.md) | Router contract v1. |
+| [`juniperus/docs/MODEL_CARD.md`](juniperus/docs/MODEL_CARD.md) | v1 artifacts, training, eval and limitations. |
 | [`juniperus/docs/PIPELINE.md`](juniperus/docs/PIPELINE.md) | Dataset, LoRA, GGUF and bench. |
 
 ## Repository map

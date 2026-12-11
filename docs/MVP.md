@@ -27,7 +27,8 @@ OpenCode real y un modelo gratuito:
   hannya pixelada y navegación tipo OpenCode/Claude Code.
 - Router Juniperus: contrato v1, dataset sintético, scripts de LoRA/GGUF,
   bench, sidecar HTTP y endpoint de preview `POST /api/router/route` con
-  fallback determinístico. El GGUF entrenado no se distribuye en el repo.
+  fallback determinístico. El adapter y el GGUF v1 se publican en Hugging Face;
+  los artefactos locales no se commitean.
 
 Pendiente antes de llamarlo MVP cerrado:
 

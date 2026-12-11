@@ -1305,6 +1305,12 @@ body.is-ready .boot {
   border-bottom-color: var(--gold);
 }
 
+.juniperus-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+
 .router-card {
   border: 1px solid var(--code-line);
   background: var(--code-bg);

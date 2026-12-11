@@ -34,6 +34,7 @@ Juniperus is the optional local router. It has its own documentation:
 | Document | What it covers |
 |---|---|
 | [Juniperus README](../juniperus/README.md) | What it is, status and quick start. |
+| [Model card](../juniperus/docs/MODEL_CARD.md) | v1 artifacts, training, evaluation and limitations. |
 | [Contract v1](../juniperus/docs/CONTRACT.md) | JSON contract, safety rules and examples. |
 | [Pipeline](../juniperus/docs/PIPELINE.md) | Dataset, LoRA, GGUF, bench and troubleshooting. |
 | [Oni integration](../juniperus/docs/ONI_INTEGRATION.md) | Sidecar, fallback and rollout. |

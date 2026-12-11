@@ -21,7 +21,7 @@ struct Args {
     #[arg(long, default_value_t = 2)]
     interval: u64,
 
-    /// Skip the TerminalTextEffects intro
+    /// Skip the pixel hannya intro
     #[arg(long)]
     no_intro: bool,
 }

@@ -4,7 +4,8 @@ The **code and documentation** in this repository are licensed under the MIT
 License (see `LICENSE`).
 
 The **Oni name, wordmark, hannya mark, brand book, and visual assets** are not
-covered by the MIT License. That includes `images/`, `clients/pwa/public/brand/`,
+covered by the MIT License. That includes `assets/brand/`, `site/assets/brand/`,
+`clients/pwa/public/brand/`,
 and any exported logo or lockup. All rights are reserved.
 
 You may:

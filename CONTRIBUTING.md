@@ -14,6 +14,7 @@ problem statement are the easiest to review.
 ```bash
 npm install
 npm run build
+npm run site            # static landing at http://127.0.0.1:8080
 cargo test --manifest-path oni-daemon/Cargo.toml
 cargo test --manifest-path oni-tui/Cargo.toml
 ```
@@ -47,7 +48,12 @@ oni
 
 - Add or update tests for behavior changes.
 - Do not commit secrets, `.env` files, model weights, or generated data.
+- Keep the landing and docs in sync when you change user-facing behavior.
 - Describe what you ran to verify the change.
+
+For UI changes, include a screenshot or a short note about the width and theme
+you checked. The landing and docs hub live in `site/`; the brand sources live in
+`assets/brand/`.
 
 ## Security
 

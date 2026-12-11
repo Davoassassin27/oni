@@ -3,19 +3,23 @@ use ratatui::{
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::{Color, Modifier, Style},
     text::{Line, Span, Text},
-    widgets::{
-        Block, BorderType, Borders, Clear, List, ListItem, ListState, Paragraph, Tabs, Wrap,
-    },
+    widgets::{Block, BorderType, Borders, Clear, List, ListItem, ListState, Paragraph, Wrap},
 };
 
 use crate::app::{App, ConfirmAction, Filter, Mode, Tone};
 
-const SUMI: Color = Color::Rgb(10, 10, 11);
-const HUESO: Color = Color::Rgb(242, 238, 227);
-const CENIZA: Color = Color::Rgb(155, 150, 138);
+const SUMI: Color = Color::Rgb(11, 11, 12);
+const SUNKEN: Color = Color::Rgb(8, 8, 9);
+const SURFACE: Color = Color::Rgb(17, 17, 19);
+const SELECTED: Color = Color::Rgb(25, 24, 21);
+const HUESO: Color = Color::Rgb(243, 239, 230);
+const CENIZA: Color = Color::Rgb(139, 133, 122);
 const KINTSUGI: Color = Color::Rgb(201, 162, 39);
-const VERMILION: Color = Color::Rgb(217, 85, 63);
-const MUTED: Color = Color::Rgb(108, 103, 94);
+const VERMILION: Color = Color::Rgb(226, 59, 46);
+const MUTED: Color = Color::Rgb(103, 98, 89);
+const LINE: Color = Color::Rgb(36, 34, 29);
+const LOG_TEXT: Color = Color::Rgb(205, 200, 188);
+const GOLD_DIM: Color = Color::Rgb(120, 98, 35);
 
 pub fn draw(frame: &mut Frame, app: &App) {
     let area = frame.area();
@@ -55,44 +59,57 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
         .unwrap_or("offline");
     let active = app.active_count();
     let review = app.review_count();
-    let spinner = if active > 0 {
-        let frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-        frames[app.spinner % frames.len()]
+    let spinner = spinner(app.spinner);
+    let refreshed = app.last_refresh.elapsed().as_secs();
+    let refreshed = if refreshed < 60 {
+        format!("{refreshed}s")
     } else {
-        "·"
+        format!("{}m", refreshed / 60)
     };
 
-    let line_one = Line::from(vec![
+    let compact = area.width < 100;
+    let mut line_one_spans = vec![
+        Span::styled(" ◤ ", Style::default().fg(KINTSUGI)),
         Span::styled(
-            "◆ ONI",
-            Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
+            "ONI",
+            Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
         ),
-        Span::raw("   "),
+        Span::raw("  "),
         Span::styled(format!("v{version}"), Style::default().fg(CENIZA)),
         Span::raw("   "),
         Span::styled(
-            if online { "● daemon" } else { "○ daemon" },
+            if online { "● " } else { "○ " },
             Style::default().fg(if online { KINTSUGI } else { VERMILION }),
+        ),
+        Span::styled(
+            if online { "daemon" } else { "offline" },
+            Style::default().fg(if online { CENIZA } else { VERMILION }),
         ),
         Span::raw("   "),
         Span::styled(spinner, Style::default().fg(KINTSUGI)),
-        Span::raw("  "),
+        Span::raw(" "),
         Span::styled(
             format!("{active} active"),
-            Style::default().fg(if active > 0 { KINTSUGI } else { MUTED }),
+            Style::default().fg(if active > 0 { HUESO } else { MUTED }),
         ),
-        Span::raw("  "),
+        Span::raw("   "),
         Span::styled(
             format!("{review} review"),
-            Style::default().fg(if review > 0 { HUESO } else { MUTED }),
+            Style::default().fg(if review > 0 { KINTSUGI } else { MUTED }),
         ),
-        Span::raw("  "),
-        Span::styled("? help", Style::default().fg(MUTED)),
-    ]);
+    ];
+    if !compact {
+        line_one_spans.push(Span::raw("   "));
+        line_one_spans.push(Span::styled(
+            format!("updated {refreshed} ago"),
+            Style::default().fg(MUTED),
+        ));
+    }
+    let line_one = Line::from(line_one_spans);
 
     let project = app.project_filter.as_deref().unwrap_or("all projects");
     let mut line_two_spans = vec![
-        Span::styled("project ", Style::default().fg(MUTED)),
+        Span::styled(" project ", Style::default().fg(MUTED)),
         Span::styled(project, Style::default().fg(HUESO)),
         Span::raw("   "),
         Span::styled("filter ", Style::default().fg(MUTED)),
@@ -102,7 +119,7 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
         line_two_spans.push(Span::raw("   "));
         line_two_spans.push(Span::styled("search ", Style::default().fg(MUTED)));
         line_two_spans.push(Span::styled(
-            app.search.clone(),
+            format!("\"{}\"", truncate(&app.search, 24)),
             Style::default().fg(KINTSUGI),
         ));
     }
@@ -118,15 +135,14 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
                     if health.projects == 1 { "" } else { "s" }
                 )
             })
-            .unwrap_or_else(|| "waiting for daemon".into()),
+            .unwrap_or_else(|| "waiting for the daemon".into()),
         Style::default().fg(CENIZA),
     ));
-    let line_two = Line::from(line_two_spans);
 
-    let header = Paragraph::new(Text::from(vec![line_one, line_two])).block(
+    let header = Paragraph::new(Text::from(vec![line_one, Line::from(line_two_spans)])).block(
         Block::default()
             .borders(Borders::BOTTOM)
-            .border_style(Style::default().fg(Color::Rgb(36, 34, 29))),
+            .border_style(Style::default().fg(LINE)),
     );
     frame.render_widget(header, area);
 }
@@ -134,15 +150,11 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) {
 fn draw_body(frame: &mut Frame, app: &App, area: Rect) {
     let columns = Layout::default()
         .direction(Direction::Horizontal)
-        .constraints([
-            Constraint::Percentage(38),
-            Constraint::Length(1),
-            Constraint::Min(34),
-        ])
+        .constraints([Constraint::Percentage(37), Constraint::Min(40)])
         .split(area);
 
     draw_task_list(frame, app, columns[0]);
-    draw_detail(frame, app, columns[2]);
+    draw_detail(frame, app, columns[1]);
 }
 
 fn draw_task_list(frame: &mut Frame, app: &App, area: Rect) {
@@ -151,152 +163,183 @@ fn draw_task_list(frame: &mut Frame, app: &App, area: Rect) {
         .constraints([Constraint::Length(2), Constraint::Min(1)])
         .split(area);
 
-    let filter_index = Filter::ALL
-        .iter()
-        .position(|filter| *filter == app.filter)
-        .unwrap_or(0);
-    let titles: Vec<Line<'static>> = Filter::ALL
-        .iter()
-        .map(|filter| {
-            Line::from(vec![
-                Span::styled(filter.label(), Style::default().fg(CENIZA)),
-                Span::raw(" "),
-                Span::styled(
-                    app.filter_count(*filter).to_string(),
-                    Style::default().fg(MUTED),
-                ),
-            ])
-        })
-        .collect();
-    let tabs = Tabs::new(titles)
-        .select(filter_index)
-        .highlight_style(Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD))
-        .divider(Span::styled(" ", Style::default().fg(MUTED)));
-    frame.render_widget(tabs, rows[0]);
+    let mut tabs = vec![Span::styled(
+        " TASKS  ",
+        Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
+    )];
+    if area.width >= 36 {
+        for (index, filter) in Filter::ALL.iter().enumerate() {
+            if index > 0 {
+                tabs.push(Span::styled("  ", Style::default().fg(MUTED)));
+            }
+            let selected = *filter == app.filter;
+            tabs.push(Span::styled(
+                filter_short(*filter),
+                Style::default().fg(if selected { KINTSUGI } else { MUTED }),
+            ));
+            tabs.push(Span::styled(
+                format!(" {}", app.filter_count(*filter)),
+                Style::default().fg(if selected { CENIZA } else { MUTED }),
+            ));
+        }
+    } else {
+        tabs.push(Span::styled(
+            app.filter.label(),
+            Style::default().fg(KINTSUGI),
+        ));
+        tabs.push(Span::styled(
+            format!(" {}  Tab", app.filter_count(app.filter)),
+            Style::default().fg(MUTED),
+        ));
+    }
+    frame.render_widget(
+        Paragraph::new(Line::from(tabs)).block(
+            Block::default()
+                .borders(Borders::BOTTOM)
+                .border_style(Style::default().fg(LINE)),
+        ),
+        rows[0],
+    );
 
+    let title_width = (area.width as usize).saturating_sub(18).clamp(14, 30);
     let items: Vec<ListItem> = app
         .visible_tasks()
         .iter()
         .map(|task| {
             let warning = if task.verification_blocked() {
-                "!"
+                " !"
             } else {
-                " "
+                ""
             };
             let line_one = Line::from(vec![
-                Span::styled(short_id(&task.id), Style::default().fg(CENIZA)),
+                Span::styled(short_id(&task.id), Style::default().fg(MUTED)),
                 Span::raw(" "),
                 Span::styled(
-                    format!("{:<9}", task.state.to_uppercase()),
-                    state_style(&task.state),
+                    state_marker(&task.state),
+                    Style::default().fg(state_color(&task.state)),
                 ),
                 Span::raw(" "),
+                Span::styled(
+                    format!("{:<8}", task.state.to_uppercase()),
+                    Style::default()
+                        .fg(state_color(&task.state))
+                        .add_modifier(Modifier::BOLD),
+                ),
                 Span::styled(
                     format!("{}/{}", task.iteration, task.max_iterations),
                     Style::default().fg(MUTED),
                 ),
-                Span::raw(" "),
                 Span::styled(warning, Style::default().fg(VERMILION)),
             ]);
             let line_two = Line::from(vec![
-                Span::styled(truncate(&task.title, 34), Style::default().fg(HUESO)),
+                Span::styled(
+                    truncate(&task.title, title_width),
+                    Style::default().fg(HUESO),
+                ),
                 Span::raw("  "),
-                Span::styled(truncate(&task.project_name, 16), Style::default().fg(MUTED)),
+                Span::styled(truncate(&task.project_name, 14), Style::default().fg(MUTED)),
             ]);
             ListItem::new(vec![line_one, line_two])
         })
         .collect();
 
-    let items = if items.is_empty() {
-        vec![ListItem::new(Line::from(Span::styled(
-            "No tasks for this filter.",
-            Style::default().fg(MUTED),
-        )))]
-    } else {
-        items
-    };
-
     let block = Block::default()
-        .borders(Borders::ALL)
-        .border_type(BorderType::Plain)
-        .border_style(Style::default().fg(Color::Rgb(36, 34, 29)))
-        .title(Span::styled(
-            " TASKS ",
+        .borders(Borders::RIGHT)
+        .border_style(Style::default().fg(LINE));
+
+    if items.is_empty() {
+        let mut lines: Vec<Line> = crate::logo::HANNYA_16
+            .lines()
+            .map(|line| Line::from(Span::styled(line, Style::default().fg(GOLD_DIM))))
+            .collect();
+        lines.push(Line::from(""));
+        lines.push(Line::from(Span::styled(
+            "No tasks for this filter.",
             Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
-        ));
+        )));
+        lines.push(Line::from(Span::styled(
+            "Tab / 1-5 to widen. n is not implemented yet; use `oni new`.",
+            Style::default().fg(MUTED),
+        )));
+        frame.render_widget(
+            Paragraph::new(lines)
+                .alignment(Alignment::Center)
+                .block(block)
+                .wrap(Wrap { trim: true }),
+            rows[1],
+        );
+        return;
+    }
+
     let list = List::new(items)
         .block(block)
         .highlight_symbol("▌ ")
-        .highlight_style(
-            Style::default()
-                .bg(Color::Rgb(25, 24, 20))
-                .fg(KINTSUGI)
-                .add_modifier(Modifier::BOLD),
-        );
+        .highlight_style(Style::default().bg(SELECTED));
     let mut state = ListState::default();
-    if !app.visible_tasks().is_empty() {
-        state.select(Some(app.selected));
-    }
+    state.select(Some(app.selected));
     frame.render_stateful_widget(list, rows[1], &mut state);
 }
 
 fn draw_detail(frame: &mut Frame, app: &App, area: Rect) {
     let Some(task) = app.detail.as_ref() else {
-        let empty = Paragraph::new(vec![
-            Line::from(Span::styled(
-                "No task selected",
-                Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
-            )),
-            Line::from(Span::styled(
-                "Move with j/k, change filters with Tab.",
-                Style::default().fg(MUTED),
-            )),
-        ])
-        .alignment(Alignment::Center)
-        .block(
-            Block::default()
-                .borders(Borders::ALL)
-                .border_style(Style::default().fg(Color::Rgb(36, 34, 29))),
+        let mut lines: Vec<Line> = crate::logo::HANNYA_16
+            .lines()
+            .map(|line| Line::from(Span::styled(line, Style::default().fg(GOLD_DIM))))
+            .collect();
+        lines.push(Line::from(""));
+        lines.push(Line::from(Span::styled(
+            "Select a task",
+            Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
+        )));
+        lines.push(Line::from(Span::styled(
+            "j / k to move · ? for help",
+            Style::default().fg(MUTED),
+        )));
+        frame.render_widget(
+            Paragraph::new(lines)
+                .alignment(Alignment::Center)
+                .block(
+                    Block::default()
+                        .borders(Borders::LEFT)
+                        .border_style(Style::default().fg(LINE)),
+                )
+                .wrap(Wrap { trim: true }),
+            area,
         );
-        frame.render_widget(empty, area);
         return;
     };
 
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_type(BorderType::Plain)
-        .border_style(Style::default().fg(Color::Rgb(36, 34, 29)))
-        .title(Line::from(vec![
-            Span::styled(
-                " TASK ",
-                Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
-            ),
-            Span::styled(
-                format!("{} ", task.state.to_uppercase()),
-                state_style(&task.state),
-            ),
-        ]));
-    let inner = block.inner(area);
-    frame.render_widget(block, area);
-
-    let verification_height = if task.verification.tampered { 4 } else { 0 };
+    let inner = inset(area, 1, 2);
+    let verification_height = if task.verification.tampered { 3 } else { 0 };
     let rows = Layout::default()
         .direction(Direction::Vertical)
         .constraints([
-            Constraint::Length(2),
-            Constraint::Length(4),
+            Constraint::Length(3),
+            Constraint::Length(5),
             Constraint::Length(verification_height),
-            Constraint::Length(2),
+            Constraint::Length(1),
             Constraint::Min(4),
+            Constraint::Length(1),
         ])
         .split(inner);
 
-    let header = Paragraph::new(vec![
+    let title = Paragraph::new(vec![
         Line::from(Span::styled(
             task.title.clone(),
             Style::default().fg(HUESO).add_modifier(Modifier::BOLD),
         )),
         Line::from(vec![
+            Span::styled(
+                format!("{} ", state_marker(&task.state)),
+                Style::default().fg(state_color(&task.state)),
+            ),
+            Span::styled(
+                format!("{:<8}", task.state.to_uppercase()),
+                Style::default()
+                    .fg(state_color(&task.state))
+                    .add_modifier(Modifier::BOLD),
+            ),
+            Span::raw("  "),
             Span::styled(task.project_name.clone(), Style::default().fg(CENIZA)),
             Span::raw("  ·  "),
             Span::styled(agent_label(&task.agent), Style::default().fg(CENIZA)),
@@ -308,7 +351,7 @@ fn draw_detail(frame: &mut Frame, app: &App, area: Rect) {
         ]),
     ])
     .wrap(Wrap { trim: true });
-    frame.render_widget(header, rows[0]);
+    frame.render_widget(title, rows[0]);
 
     let meta = Paragraph::new(vec![
         kv("branch", &task.branch),
@@ -326,15 +369,16 @@ fn draw_detail(frame: &mut Frame, app: &App, area: Rect) {
 
     if task.verification.tampered {
         let accepted = task.verification.accepted_by_human;
-        let color = if accepted { KINTSUGI } else { VERMILION };
+        let accent = if accepted { KINTSUGI } else { VERMILION };
         let mut lines = vec![Line::from(vec![
+            Span::raw(" "),
             Span::styled(
                 if accepted {
                     "✓ verification changes accepted"
                 } else {
                     "! verification files changed"
                 },
-                Style::default().fg(color).add_modifier(Modifier::BOLD),
+                Style::default().fg(accent).add_modifier(Modifier::BOLD),
             ),
             Span::raw("  "),
             Span::styled(
@@ -343,17 +387,27 @@ fn draw_detail(frame: &mut Frame, app: &App, area: Rect) {
             ),
         ])];
         if !accepted {
-            lines.push(Line::from(Span::styled(
-                "merge blocked · press a to accept explicitly",
-                Style::default().fg(VERMILION),
-            )));
+            lines.push(Line::from(vec![
+                Span::raw(" "),
+                Span::styled(
+                    "merge blocked · press a to accept explicitly",
+                    Style::default().fg(VERMILION),
+                ),
+            ]));
         }
-        frame.render_widget(Paragraph::new(lines), rows[2]);
+        frame.render_widget(
+            Paragraph::new(lines).block(
+                Block::default()
+                    .borders(Borders::LEFT)
+                    .border_style(Style::default().fg(accent)),
+            ),
+            rows[2],
+        );
     }
 
     let diff_line = match &task.diff {
         Some(diff) => Line::from(vec![
-            Span::styled("changes ", Style::default().fg(MUTED)),
+            Span::styled(" changes ", Style::default().fg(MUTED)),
             Span::styled(
                 format!("{} files", diff.files.len()),
                 Style::default().fg(HUESO),
@@ -365,44 +419,93 @@ fn draw_detail(frame: &mut Frame, app: &App, area: Rect) {
             ),
             Span::raw(" "),
             Span::styled(
-                format!("−{}", diff.deletions),
+                format!("-{}", diff.deletions),
                 Style::default().fg(VERMILION),
             ),
             Span::raw("   "),
             Span::styled("v patch", Style::default().fg(MUTED)),
         ]),
         None => Line::from(Span::styled(
-            "No diff recorded yet.",
+            " No diff recorded yet.",
             Style::default().fg(MUTED),
         )),
     };
     frame.render_widget(Paragraph::new(diff_line), rows[3]);
 
+    let log_start = app.log_scroll;
+    let log_end = app
+        .log
+        .len()
+        .min(log_start as usize + rows[4].height as usize);
     let log_title = format!(
-        " log · {}/{} ",
-        app.log_scroll.saturating_add(1).min(app.log.len() as u16),
+        " log  {}-{}/{} ",
+        if app.log.is_empty() { 0 } else { log_start + 1 },
+        log_end,
         app.log.len()
     );
-    let log_block = Block::default()
-        .borders(Borders::TOP)
-        .border_style(Style::default().fg(Color::Rgb(36, 34, 29)))
-        .title(Span::styled(log_title, Style::default().fg(MUTED)));
     let log_lines: Vec<Line> = if app.log.is_empty() {
         vec![Line::from(Span::styled(
-            "No output yet.",
+            " No output yet.",
             Style::default().fg(MUTED),
         ))]
     } else {
         app.log.iter().map(|line| log_line(line)).collect()
     };
     let log = Paragraph::new(log_lines)
-        .block(log_block)
+        .block(
+            Block::default()
+                .borders(Borders::TOP)
+                .style(Style::default().bg(SUNKEN))
+                .border_style(Style::default().fg(LINE))
+                .title(Span::styled(log_title, Style::default().fg(MUTED))),
+        )
         .scroll((app.log_scroll, 0))
         .wrap(Wrap { trim: false });
     frame.render_widget(log, rows[4]);
+
+    let next = if task.is_review() {
+        Line::from(vec![
+            Span::styled(" next  ", Style::default().fg(MUTED)),
+            key("m"),
+            Span::styled(" merge  ", Style::default().fg(CENIZA)),
+            key("v"),
+            Span::styled(" patch  ", Style::default().fg(CENIZA)),
+            key("a"),
+            Span::styled(" accept  ", Style::default().fg(CENIZA)),
+            key("d"),
+            Span::styled(" discard", Style::default().fg(CENIZA)),
+        ])
+    } else if task.is_active() {
+        Line::from(vec![
+            Span::styled(" next  ", Style::default().fg(MUTED)),
+            key("s"),
+            Span::styled(" stop  ", Style::default().fg(CENIZA)),
+            key("v"),
+            Span::styled(" patch  ", Style::default().fg(CENIZA)),
+            key("J/K"),
+            Span::styled(" scroll log", Style::default().fg(CENIZA)),
+        ])
+    } else if task.is_failed() || task.state == "stopped" {
+        Line::from(vec![
+            Span::styled(" next  ", Style::default().fg(MUTED)),
+            key("t"),
+            Span::styled(" retry  ", Style::default().fg(CENIZA)),
+            key("d"),
+            Span::styled(" discard  ", Style::default().fg(CENIZA)),
+            key("J/K"),
+            Span::styled(" scroll log", Style::default().fg(CENIZA)),
+        ])
+    } else {
+        Line::from(Span::styled(
+            " history only · this task is done",
+            Style::default().fg(MUTED),
+        ))
+    };
+    frame.render_widget(Paragraph::new(next), rows[5]);
 }
 
 fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
+    let online = app.health.as_ref().is_some_and(|health| health.ok);
     let line = if let Some(status) = &app.status {
         let color = match status.tone {
             Tone::Info => CENIZA,
@@ -411,89 +514,131 @@ fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
         };
         Line::from(vec![
             Span::styled(
-                format!(" {} ", status.text),
+                format!(" ● {} ", status.text),
                 Style::default().fg(color).add_modifier(Modifier::BOLD),
             ),
             Span::raw("   "),
             Span::styled(
-                "m merge · d discard · s stop · t retry · a accept · v patch · ? help",
+                "m merge · s stop · t retry · d discard · a accept · v patch · ? help",
+                Style::default().fg(MUTED),
+            ),
+        ])
+    } else if !online {
+        Line::from(vec![
+            Span::styled(
+                " ● daemon offline ",
+                Style::default().fg(VERMILION).add_modifier(Modifier::BOLD),
+            ),
+            Span::styled(
+                "  start it with `cargo run --manifest-path oni-daemon/Cargo.toml` · r retry",
                 Style::default().fg(MUTED),
             ),
         ])
     } else {
         Line::from(vec![
-            Span::styled(
-                " j/k move · Tab filter · f search · p project · : route · r refresh · v patch · ",
-                Style::default().fg(CENIZA),
-            ),
-            Span::styled("m", Style::default().fg(KINTSUGI)),
-            Span::styled(" merge · ", Style::default().fg(CENIZA)),
-            Span::styled("d", Style::default().fg(VERMILION)),
-            Span::styled(" discard · ", Style::default().fg(CENIZA)),
-            Span::styled("s", Style::default().fg(VERMILION)),
-            Span::styled(" stop · ", Style::default().fg(CENIZA)),
-            Span::styled("t", Style::default().fg(KINTSUGI)),
-            Span::styled(" retry · ", Style::default().fg(CENIZA)),
-            Span::styled("a", Style::default().fg(KINTSUGI)),
-            Span::styled(" accept · ", Style::default().fg(CENIZA)),
-            Span::styled("? help · q quit", Style::default().fg(CENIZA)),
+            Span::styled(" j/k ", Style::default().fg(CENIZA)),
+            Span::styled("move", Style::default().fg(MUTED)),
+            Span::styled("  Tab ", Style::default().fg(CENIZA)),
+            Span::styled("filter", Style::default().fg(MUTED)),
+            Span::styled("  f ", Style::default().fg(CENIZA)),
+            Span::styled("search", Style::default().fg(MUTED)),
+            Span::styled("  p ", Style::default().fg(CENIZA)),
+            Span::styled("project", Style::default().fg(MUTED)),
+            Span::styled("  : ", Style::default().fg(KINTSUGI)),
+            Span::styled("route", Style::default().fg(MUTED)),
+            Span::styled("  v ", Style::default().fg(CENIZA)),
+            Span::styled("patch", Style::default().fg(MUTED)),
+            Span::styled("  ? ", Style::default().fg(CENIZA)),
+            Span::styled("help", Style::default().fg(MUTED)),
+            Span::styled("  q ", Style::default().fg(CENIZA)),
+            Span::styled("quit", Style::default().fg(MUTED)),
         ])
     };
-    let paragraph = Paragraph::new(line).block(
-        Block::default()
-            .borders(Borders::TOP)
-            .border_style(Style::default().fg(Color::Rgb(36, 34, 29))),
+    frame.render_widget(
+        Paragraph::new(line).block(
+            Block::default()
+                .borders(Borders::TOP)
+                .border_style(Style::default().fg(LINE)),
+        ),
+        area,
     );
-    frame.render_widget(paragraph, area);
 }
 
 fn draw_help(frame: &mut Frame, area: Rect) {
-    let popup = centered_rect(100, 20, area);
+    let width = area.width.saturating_sub(8).min(104);
+    let height = area.height.saturating_sub(6).min(25);
+    let popup = centered_rect(width, height, area);
     frame.render_widget(Clear, popup);
     let block = Block::default()
         .borders(Borders::ALL)
+        .border_type(BorderType::Plain)
         .border_style(Style::default().fg(KINTSUGI))
-        .title(Span::styled(
-            " ONI · hannya ",
-            Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
-        ));
+        .title(Line::from(vec![
+            Span::styled(
+                " HELP ",
+                Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
+            ),
+            Span::styled("· ONI ", Style::default().fg(MUTED)),
+        ]));
     let inner = block.inner(popup);
     frame.render_widget(block, popup);
 
     let columns = Layout::default()
         .direction(Direction::Horizontal)
-        .constraints([Constraint::Length(34), Constraint::Min(40)])
+        .constraints([Constraint::Length(20), Constraint::Min(50)])
         .split(inner);
 
-    let hannya = Paragraph::new(crate::logo::HANNYA)
-        .style(Style::default().fg(HUESO))
-        .wrap(Wrap { trim: false });
-    frame.render_widget(hannya, columns[0]);
+    let hannya: Vec<Line> = crate::logo::HANNYA_16
+        .lines()
+        .map(|line| Line::from(Span::styled(line, Style::default().fg(KINTSUGI))))
+        .collect();
+    frame.render_widget(
+        Paragraph::new(hannya).alignment(Alignment::Center),
+        columns[0],
+    );
 
     let lines = vec![
         Line::from(Span::styled(
             "SUPERVISE",
             Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
         )),
-        Line::from("  j / k, ↑ / ↓     move selection"),
-        Line::from("  g / G            first / last"),
-        Line::from("  Tab, 1–5         filter tasks"),
-        Line::from("  f                search tasks"),
-        Line::from("  p                project picker"),
-        Line::from("  r                refresh now"),
-        Line::from("  : /              Juniperus route preview"),
+        Line::from("  j / k, ↑ / ↓      move selection"),
+        Line::from("  g / G, Home/End   first / last"),
+        Line::from("  Tab, 1-5          filter tasks"),
+        Line::from("  f                 search tasks"),
+        Line::from("  p                 project filter"),
+        Line::from("  r                 refresh now"),
+        Line::from("  : or /            Juniperus route preview"),
         Line::from(""),
         Line::from(Span::styled(
             "ACT",
             Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
         )),
-        Line::from("  m  merge      d  discard      s  stop      t  retry"),
-        Line::from("  a  accept verification changes"),
-        Line::from("  v  patch      J / K, PgUp/PgDn  scroll log"),
-        Line::from("  ?  close help      q  quit"),
+        Line::from("  m  merge       d  discard       s  stop"),
+        Line::from("  t  retry       a  accept verification changes"),
+        Line::from("  v  patch       J / K, PgUp/PgDn  scroll log"),
+        Line::from(""),
+        Line::from(Span::styled(
+            "READ",
+            Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
+        )),
+        Line::from("  ?  close help    Esc  close    q  quit"),
+        Line::from(""),
+        Line::from(Span::styled(
+            "Preview only: the router never merges or kills a process.",
+            Style::default().fg(MUTED),
+        )),
     ];
-    let paragraph = Paragraph::new(lines).wrap(Wrap { trim: false });
-    frame.render_widget(paragraph, columns[1]);
+    frame.render_widget(
+        Paragraph::new(lines)
+            .block(
+                Block::default()
+                    .borders(Borders::LEFT)
+                    .border_style(Style::default().fg(LINE)),
+            )
+            .wrap(Wrap { trim: false }),
+        columns[1],
+    );
 }
 
 fn draw_confirm(frame: &mut Frame, app: &App, action: ConfirmAction) {
@@ -540,15 +685,17 @@ fn draw_confirm(frame: &mut Frame, app: &App, action: ConfirmAction) {
             " n ",
             Style::default()
                 .fg(HUESO)
-                .bg(Color::Rgb(36, 34, 29))
+                .bg(SURFACE)
                 .add_modifier(Modifier::BOLD),
         ),
         Span::styled(" cancel", Style::default().fg(CENIZA)),
     ]));
-    let paragraph = Paragraph::new(lines)
-        .block(block)
-        .wrap(Wrap { trim: false });
-    frame.render_widget(paragraph, popup);
+    frame.render_widget(
+        Paragraph::new(lines)
+            .block(block)
+            .wrap(Wrap { trim: false }),
+        popup,
+    );
 }
 
 fn draw_search(frame: &mut Frame, app: &App, area: Rect) {
@@ -574,14 +721,14 @@ fn draw_search(frame: &mut Frame, app: &App, area: Rect) {
     let lines = vec![
         Line::from(vec![
             Span::styled(
-                "f ",
+                " f ",
                 Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
             ),
             Span::styled(input, Style::default().fg(color)),
             Span::styled("▌", Style::default().fg(KINTSUGI)),
         ]),
         Line::from(Span::styled(
-            "Enter apply · Esc clear · Ctrl+U clear",
+            " Enter apply · Esc clear · Ctrl+U clear",
             Style::default().fg(MUTED),
         )),
     ];
@@ -673,14 +820,14 @@ fn draw_command(frame: &mut Frame, app: &App, area: Rect) {
     let lines = vec![
         Line::from(vec![
             Span::styled(
-                ": ",
+                " : ",
                 Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
             ),
             Span::styled(input, Style::default().fg(color)),
             Span::styled("▌", Style::default().fg(KINTSUGI)),
         ]),
         Line::from(Span::styled(
-            "Enter preview · Esc cancel · Ctrl+U clear",
+            " Enter preview · Esc cancel · Ctrl+U clear",
             Style::default().fg(MUTED),
         )),
     ];
@@ -827,13 +974,6 @@ fn draw_route(frame: &mut Frame, app: &App, area: Rect) {
     );
 }
 
-fn kv_color(label: &str, value: String, color: Color) -> Line<'static> {
-    Line::from(vec![
-        Span::styled(format!("{label:<12}"), Style::default().fg(MUTED)),
-        Span::styled(value, Style::default().fg(color)),
-    ])
-}
-
 fn draw_patch(frame: &mut Frame, app: &App, area: Rect) {
     let popup = area;
     frame.render_widget(Clear, popup);
@@ -861,7 +1001,7 @@ fn draw_patch(frame: &mut Frame, app: &App, area: Rect) {
         for file in &patch.files {
             lines.push(Line::from(Span::styled(
                 format!(
-                    "=== {}  +{} −{}",
+                    "=== {}  +{} -{}",
                     file.path, file.insertions, file.deletions
                 ),
                 Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
@@ -878,6 +1018,11 @@ fn draw_patch(frame: &mut Frame, app: &App, area: Rect) {
             Style::default().fg(MUTED),
         )));
     }
+    lines.push(Line::from(""));
+    lines.push(Line::from(Span::styled(
+        "j/k scroll · PageUp/PageDown · v or Esc close",
+        Style::default().fg(MUTED),
+    )));
     let paragraph = Paragraph::new(lines)
         .block(block)
         .scroll((app.patch_scroll, 0))
@@ -887,9 +1032,26 @@ fn draw_patch(frame: &mut Frame, app: &App, area: Rect) {
 
 fn kv<'a>(label: &'a str, value: &'a str) -> Line<'a> {
     Line::from(vec![
-        Span::styled(format!("{label:<11}"), Style::default().fg(MUTED)),
+        Span::styled(format!(" {label:<11}"), Style::default().fg(MUTED)),
         Span::styled(value, Style::default().fg(HUESO)),
     ])
+}
+
+fn kv_color(label: &str, value: String, color: Color) -> Line<'static> {
+    Line::from(vec![
+        Span::styled(format!(" {label:<12}"), Style::default().fg(MUTED)),
+        Span::styled(value, Style::default().fg(color)),
+    ])
+}
+
+fn key(value: &str) -> Span<'static> {
+    Span::styled(
+        format!(" {value} "),
+        Style::default()
+            .fg(SUMI)
+            .bg(KINTSUGI)
+            .add_modifier(Modifier::BOLD),
+    )
 }
 
 fn log_line(line: &str) -> Line<'_> {
@@ -904,20 +1066,42 @@ fn log_line(line: &str) -> Line<'_> {
     } else if line.starts_with("==") {
         Style::default().fg(CENIZA).add_modifier(Modifier::BOLD)
     } else {
-        Style::default().fg(Color::Rgb(205, 200, 188))
+        Style::default().fg(LOG_TEXT)
     };
-    Line::from(Span::styled(line.to_string(), style))
+    Line::from(vec![Span::raw(" "), Span::styled(line.to_string(), style)])
 }
 
-fn state_style(state: &str) -> Style {
+fn state_color(state: &str) -> Color {
     match state {
-        "queued" => Style::default().fg(CENIZA),
-        "acting" | "verifying" | "retrying" => Style::default().fg(KINTSUGI),
-        "review" => Style::default().fg(KINTSUGI).add_modifier(Modifier::BOLD),
-        "merged" => Style::default().fg(HUESO),
-        "failed" | "stopped" => Style::default().fg(VERMILION),
-        "discarded" => Style::default().fg(MUTED),
-        _ => Style::default().fg(HUESO),
+        "queued" => CENIZA,
+        "acting" | "verifying" | "retrying" => KINTSUGI,
+        "review" => HUESO,
+        "merged" => CENIZA,
+        "failed" | "stopped" => VERMILION,
+        "discarded" => MUTED,
+        _ => HUESO,
+    }
+}
+
+fn filter_short(filter: Filter) -> &'static str {
+    match filter {
+        Filter::All => "ALL",
+        Filter::Active => "ACT",
+        Filter::Review => "REV",
+        Filter::Done => "DONE",
+        Filter::Failed => "FAIL",
+    }
+}
+
+fn state_marker(state: &str) -> &'static str {
+    match state {
+        "queued" => "○",
+        "acting" | "verifying" | "retrying" => "●",
+        "review" => "◆",
+        "merged" => "✓",
+        "failed" | "stopped" => "×",
+        "discarded" => "·",
+        _ => "·",
     }
 }
 
@@ -928,6 +1112,11 @@ fn agent_label(agent: &str) -> &str {
         "custom" => "Custom",
         other => other,
     }
+}
+
+fn spinner(index: usize) -> &'static str {
+    const FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+    FRAMES[index % FRAMES.len()]
 }
 
 fn short_id(id: &str) -> &str {
@@ -941,6 +1130,15 @@ fn truncate(value: &str, max: usize) -> String {
     let mut truncated: String = value.chars().take(max.saturating_sub(1)).collect();
     truncated.push('…');
     truncated
+}
+
+fn inset(area: Rect, x: u16, y: u16) -> Rect {
+    Rect {
+        x: area.x + x,
+        y: area.y + y,
+        width: area.width.saturating_sub(x.saturating_mul(2)),
+        height: area.height.saturating_sub(y.saturating_mul(2)),
+    }
 }
 
 fn centered_rect(width: u16, height: u16, area: Rect) -> Rect {
@@ -963,23 +1161,41 @@ mod tests {
         let backend = TestBackend::new(120, 36);
         let mut terminal = Terminal::new(backend).unwrap();
         terminal.draw(|frame| draw(frame, app)).unwrap();
-        terminal
-            .backend()
-            .buffer()
-            .content
-            .iter()
-            .map(|cell| cell.symbol())
-            .collect()
+        let buffer = terminal.backend().buffer();
+        let mut out = String::new();
+        for y in 0..buffer.area.height {
+            for x in 0..buffer.area.width {
+                out.push_str(buffer.cell((x, y)).map(|cell| cell.symbol()).unwrap_or(" "));
+            }
+            out.push('\n');
+        }
+        out
     }
 
     #[test]
     fn renders_the_dashboard() {
         let app = App::fixture();
         let text = render(&app);
+        if std::env::var_os("ONI_TUI_DUMP").is_some() {
+            println!("{text}");
+        }
         assert!(text.contains("ONI"));
         assert!(text.contains("Verification guard demo"));
         assert!(text.contains("verification files changed"));
         assert!(text.contains("merge blocked"));
+        assert!(text.contains("LIVE") || text.contains("log"));
+    }
+
+    #[test]
+    fn renders_on_a_small_terminal() {
+        let app = App::fixture();
+        let backend = TestBackend::new(80, 24);
+        let mut terminal = Terminal::new(backend).unwrap();
+        terminal.draw(|frame| draw(frame, &app)).unwrap();
+        let buffer = terminal.backend().buffer();
+        let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();
+        assert!(text.contains("ONI"));
+        assert!(text.contains("TASKS"));
     }
 
     #[test]

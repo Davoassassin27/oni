@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -17,7 +17,9 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: oni-daemon
+          workspaces: |
+            oni-daemon
+            oni-tui
 
       - uses: actions/setup-node@v4
         with:
@@ -70,6 +72,30 @@ jobs:
           uv run --frozen --extra dev python scripts/01_generate_dataset.py --mode offline --count 160 --seed 7
           uv run --frozen --extra dev python scripts/04_eval_bench.py --engine oracle
 
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Static site smoke
+        run: |
+          node site/serve.mjs &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/ > /dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8080/ > /dev/null
+          curl -fsS http://127.0.0.1:8080/docs.html > /dev/null
+          curl -fsS http://127.0.0.1:8080/404.html > /dev/null
+          curl -fsS http://127.0.0.1:8080/assets/brand/hannya-pixel.png > /dev/null
+          curl -fsS http://127.0.0.1:8080/assets/fonts/inter-latin-variable.woff2 > /dev/null
+
   smoke:
     runs-on: ubuntu-latest
     needs: checks
@@ -80,7 +106,9 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: oni-daemon
+          workspaces: |
+            oni-daemon
+            oni-tui
 
       - uses: actions/setup-node@v4
         with:

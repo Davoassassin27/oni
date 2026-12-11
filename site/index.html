@@ -5,342 +5,571 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Oni is a free, open-source agentic development environment. Coding agents run in isolated worktrees, every attempt is verified, and a human merges."
+      content="Oni is a local-first agentic development environment. Coding agents run in isolated worktrees, every attempt is verified, and a human makes the merge."
     />
-    <title>Oni — open-source agentic development environment</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Oni — your machine works. Your phone supervises.</title>
+    <link rel="canonical" href="https://davoassassin27.github.io/oni/" />
+    <link rel="icon" href="assets/brand/oni-favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oni" />
+    <meta property="og:title" content="Oni — your machine works. Your phone supervises." />
+    <meta
+      property="og:description"
+      content="A local-first Agentic Development Environment. Isolated worktrees, verified attempts, human merge."
+    />
+    <meta property="og:url" content="https://davoassassin27.github.io/oni/" />
+    <meta property="og:image" content="https://davoassassin27.github.io/oni/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Oni — the loop around your coding agent" />
+    <meta
+      name="twitter:description"
+      content="Isolated worktrees, verified attempts, and a human at the merge gate. Open source, local-first."
+    />
+    <meta name="twitter:image" content="https://davoassassin27.github.io/oni/assets/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Oni",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "A local-first agentic development environment that runs coding agents in isolated git worktrees, verifies every attempt, and keeps the merge human.",
+        "license": "https://opensource.org/license/mit",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "codeRepository": "https://github.com/Davoassassin27/oni"
+      }
+    </script>
+    <noscript>
+      <style>
+        .boot { display: none !important; }
+        .reveal, .t-line { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
     <script src="app.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Oni home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">ONI</span>
-      </a>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot-inner">
+        <img class="boot-mask" src="assets/brand/hannya-pixel.png" alt="" width="160" height="206" />
+        <p class="boot-kicker">AGENTIC DEVELOPMENT ENVIRONMENT</p>
+        <div class="boot-rule"><span></span></div>
+        <p class="boot-note">initializing local daemon</p>
+      </div>
+    </div>
 
-      <nav class="nav" aria-label="Primary">
-        <a href="#philosophy">Philosophy</a>
-        <a href="#system">System</a>
-        <a href="#interfaces">Interfaces</a>
-        <a href="#docs">Docs</a>
-      </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-          <span class="theme-toggle-glyph" aria-hidden="true">☾</span>
-        </button>
-        <button class="icon-button" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-        <a class="button button-small" href="https://github.com/Davoassassin27/oni">GitHub</a>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Oni home">
+          <img class="lockup lockup-dark" src="assets/brand/oni-lockup.svg" alt="Oni" width="140" height="44" />
+          <img class="lockup lockup-light" src="assets/brand/oni-lockup-light.svg" alt="Oni" width="140" height="44" />
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="#why">Why Oni</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#interfaces">Interfaces</a>
+          <a href="#juniperus">Juniperus</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+            <span class="theme-toggle-glyph" aria-hidden="true">◐</span>
+          </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span>
+          </button>
+          <a class="button button-small button-ghost header-gh" href="https://github.com/Davoassassin27/oni">
+            <span class="gh-star" aria-hidden="true">☆</span> GitHub
+          </a>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" data-section="hero">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Open source · local-first · MIT</p>
-          <h1>Ship intent.<br /><span>Not keystrokes.</span></h1>
-          <p class="lede">
-            Oni is a free, open-source agentic development environment. It runs
-            coding agents in disposable worktrees, verifies every attempt, and
-            waits for a human before merging. No accounts. No seats. No cloud
-            control plane.
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse-dot" aria-hidden="true"></span> OPEN SOURCE · LOCAL-FIRST · MIT</p>
+          <h1 id="hero-title" class="reveal">
+            Your machine works.<br />
+            <span class="accent">Your phone supervises.</span>
+          </h1>
+          <p class="lede reveal">
+            Oni is a local agentic development environment. It runs coding agents in
+            disposable git worktrees, verifies every attempt with your own command, and
+            stops at a human review gate. No accounts. No cloud control plane.
           </p>
-          <div class="hero-actions">
-            <a class="button" href="#install">Install Oni</a>
-            <a class="button button-ghost" href="#docs">Read the docs</a>
+          <div class="hero-actions reveal">
+            <a class="button" href="#install">Install Oni <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="docs.html">Read the docs</a>
           </div>
-          <dl class="stats">
-            <div><dt>License</dt><dd>MIT, forever</dd></div>
-            <div><dt>Runtime</dt><dd>your machine</dd></div>
-            <div><dt>Merge</dt><dd>always human</dd></div>
-          </dl>
+          <ul class="hero-meta reveal" aria-label="Project facts">
+            <li><span class="mono">v0.1.0</span> early</li>
+            <li><span class="mono">Rust</span> daemon</li>
+            <li><span class="mono">PWA</span> + TUI</li>
+            <li><span class="mono">MIT</span> code</li>
+          </ul>
         </div>
 
-        <div class="hero-panel reveal" aria-label="Example Oni session">
-          <div class="panel-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="panel-title">oni / terminal</span>
+        <div class="hero-stage reveal" data-tilt>
+          <div class="stage-frame">
+            <span class="stage-corner tl" aria-hidden="true"></span>
+            <span class="stage-corner tr" aria-hidden="true"></span>
+            <span class="stage-corner bl" aria-hidden="true"></span>
+            <span class="stage-corner br" aria-hidden="true"></span>
+            <div class="stage-topline">
+              <span><span class="dot dot-gold"></span> SHIRO HANNYA</span>
+              <span class="stage-code">32 COL / TUI</span>
+            </div>
+            <div class="hannya-wrap" id="hannya">
+              <img
+                class="hannya-img"
+                src="assets/brand/hannya-pixel.png"
+                alt="Pixelated gold hannya mask used as the Oni terminal mark"
+                width="482"
+                height="620"
+                decoding="async"
+              />
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
           </div>
-          <pre class="terminal"><code><span class="t-dim">$</span> oni
-<span class="t-gold">◆ ONI</span>  <span class="t-dim">v0.1.0</span>  <span class="t-ok">●</span> daemon
-project oni-demo-page   filter REVIEW
-<span class="t-dim">────────────────────────────────────</span>
-<span class="t-gold">▌</span> 3f2a1b9c REVIEW 1/3 !
-  Add Path Guard section
-<span class="t-dim">  branch  oni/path-guard-3f2a1b9c</span>
-<span class="t-ok">verify</span>  node verify.mjs   <span class="t-ok">✓</span>
-<span class="t-warn">warn</span>    verify.mjs changed
-<span class="t-dim">        merge blocked until accepted</span>
-<span class="t-dim">────────────────────────────────────</span>
-<span class="t-dim">m merge · a accept · d discard · ? help</span></code></pre>
-          <div class="panel-foot">
-            <span class="pill">review</span>
-            <span class="mono">TUI · PWA · CLI</span>
+
+          <div class="hero-terminal" aria-label="Example Oni terminal session">
+            <div class="term-bar">
+              <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+              <span class="term-title">oni / landing</span>
+              <span class="term-live"><span class="dot dot-gold"></span> live</span>
+            </div>
+            <pre class="terminal" data-terminal><span class="t-line"><span class="t-dim">$</span> <span class="t-gold">oni new</span> --project landing <span class="t-dim">"add an FAQ section"</span></span>
+<span class="t-line t-dim">  worktree  oni/add-faq-3f2a1b9c</span>
+<span class="t-line t-dim">  agent     opencode · --auto</span>
+<span class="t-line"><span class="t-gold">●</span> acting    01:42   <span class="t-dim">7 files touched</span></span>
+<span class="t-line"><span class="t-gold">✓</span> verify    npm run build   <span class="t-dim">passed</span></span>
+<span class="t-line"><span class="t-cream">◆</span> review    1 file  <span class="t-gold">+38</span> <span class="t-dim">−2</span></span>
+<span class="t-line"><span class="t-dim">$</span> <span class="t-gold">oni merge</span> 3f2a1b9c</span>
+<span class="t-line"><span class="t-cream">✓</span> merged    --no-ff   <span class="t-dim">main is clean</span></span>
+<span class="t-line t-cursor"><span class="cursor" aria-hidden="true"></span></span></pre>
           </div>
         </div>
       </section>
 
-      <section class="section" id="philosophy" data-section="philosophy">
-        <div class="section-head reveal">
-          <p class="eyebrow">Philosophy</p>
-          <h2>Open source, not a SaaS.</h2>
-          <p>
-            Oni is a tool you own. The daemon runs on your machine, the worktrees
-            live on your disk, and the interface is a local web app or your
-            terminal. There is nothing to subscribe to.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <span class="card-index">01</span>
-            <h3>Free, with source</h3>
-            <p>
-              MIT-licensed code. Read it, fork it, run it offline, or change how
-              the loop works. No open-core bait and switch.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-index">02</span>
-            <h3>No accounts, no seats</h3>
-            <p>
-              No login, no usage meter, no hosted control plane. Your repo and
-              your model credentials stay where you put them.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-index">03</span>
-            <h3>Built for one human</h3>
-            <p>
-              Agents do the work. You review the real patch and decide. Oni is a
-              cockpit, not an autonomous deployment pipeline.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="system" data-section="system">
-        <div class="section-head reveal">
-          <p class="eyebrow">The system</p>
-          <h2>Small surface. Sharp edges.</h2>
-          <p>
-            Every task is a contract: prompt, acceptance check, isolated branch,
-            and a human at the gate. The daemon owns git isolation; the agent
-            only owns its worktree.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <span class="card-index">01</span>
-            <h3>Worktree per task</h3>
-            <p>
-              Agents never write to the base branch. Each task gets a fresh
-              worktree and an <code>oni/&lt;slug&gt;</code> branch.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-index">02</span>
-            <h3>Verification loop</h3>
-            <p>
-              Your command decides. Oni reinjects the failure, retries within a
-              bounded budget, and restores the verifier from the base branch.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-index">03</span>
-            <h3>Human merge</h3>
-            <p>
-              Review the unified patch, then merge with <code>--no-ff</code>.
-              Stop, retry, accept verification changes, or discard without
-              cleaning up a mess.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="interfaces" data-section="interfaces">
-        <div class="section-head reveal">
-          <p class="eyebrow">Interfaces</p>
-          <h2>One daemon. Four ways in.</h2>
-          <p>
-            Start a task from a terminal, supervise from a desktop browser, or
-            check in from your phone. All clients speak the same local API.
-          </p>
-        </div>
-
-        <div class="interface-grid">
-          <article class="interface reveal">
-            <p class="interface-kicker">Terminal</p>
-            <h3>TUI</h3>
-            <p>
-              <code>oni</code> opens the Ratatui TUI with a live task list,
-              logs, patches, and a Juniperus command palette.
-            </p>
-            <p class="mono interface-note">oni · : route · ? help</p>
-          </article>
-          <article class="interface reveal">
-            <p class="interface-kicker">Desktop</p>
-            <h3>PWA</h3>
-            <p>
-              A wider supervision view for mouse and keyboard: projects, tasks,
-              patches, actions, and verification warnings.
-            </p>
-            <p class="mono interface-note">http://127.0.0.1:7766</p>
-          </article>
-          <article class="interface reveal">
-            <p class="interface-kicker">Phone</p>
-            <h3>Mobile</h3>
-            <p>
-              One-hand review, merge, stop, and retry from the same PWA. Install
-              it over HTTPS, or reach the TUI over SSH.
-            </p>
-            <p class="mono interface-note">add to home screen</p>
-          </article>
-          <article class="interface reveal">
-            <p class="interface-kicker">Scripts</p>
-            <h3>CLI</h3>
-            <p>
-              <code>oni health</code>, <code>oni tasks</code>, <code>oni
-              new --watch</code>, <code>oni merge</code>. JSON output for
-              automation.
-            </p>
-            <p class="mono interface-note">oni --help</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section split" id="juniperus" data-section="juniperus">
-        <div class="section-head reveal">
-          <p class="eyebrow">Optional router</p>
-          <h2>Juniperus, preview only.</h2>
-          <p>
-            A small local model can turn “mergeá la tarea 3f2a1b9c” into a
-            structured decision. Oni validates and sanitizes it, then shows it
-            to you. It never executes the decision.
-          </p>
-          <p class="mono interface-note">
-            deterministic fallback · no main_direct · human gate
-          </p>
-        </div>
-        <div class="code-card reveal">
-          <div class="panel-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="panel-title">oni route</span>
+      <div class="hero-strip" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>ISOLATED WORKTREE</span><span class="sep">◆</span>
+            <span>BOUNDED RETRY</span><span class="sep">◆</span>
+            <span>VERIFIED ATTEMPT</span><span class="sep">◆</span>
+            <span>HUMAN MERGE</span><span class="sep">◆</span>
+            <span>LOCAL-FIRST</span><span class="sep">◆</span>
+            <span>NO SAAS</span><span class="sep">◆</span>
+            <span>ISOLATED WORKTREE</span><span class="sep">◆</span>
+            <span>BOUNDED RETRY</span><span class="sep">◆</span>
+            <span>VERIFIED ATTEMPT</span><span class="sep">◆</span>
+            <span>HUMAN MERGE</span><span class="sep">◆</span>
+            <span>LOCAL-FIRST</span><span class="sep">◆</span>
+            <span>NO SAAS</span><span class="sep">◆</span>
           </div>
-          <pre class="terminal"><code><span class="t-dim">$</span> oni route "mergeá la tarea 3f2a1b9c"
-intent      <span class="t-gold">merge_worktree</span>
-project     oni-demo-page
-agent       opencode
-worktree    isolated_branch
-loop        completed · max 1
-<span class="t-warn">preview only; nothing was executed</span></code></pre>
+        </div>
+      </div>
+
+      <section class="section manifesto" id="why" aria-labelledby="why-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">01 / THE THESIS</p>
+            <h2 id="why-title">Not another chat window.<br /><span class="accent">The loop around the agent.</span></h2>
+          </div>
+
+          <div class="manifesto-grid">
+            <p class="manifesto-copy reveal">
+              Running an agent in your checkout is fast until it edits the wrong file,
+              weakens a test, or leaves a half-finished refactor behind. Oni adds the
+              missing parts: a disposable branch, a verification gate, and a human who
+              reads the real patch before it reaches <code>main</code>.
+            </p>
+            <div class="manifesto-facts reveal">
+              <div><span class="fact-number">0</span><span>writes to the base branch without a human</span></div>
+              <div><span class="fact-number">≤6</span><span>attempts per task, with a hard time budget</span></div>
+              <div><span class="fact-number">1</span><span>explicit merge action, <code>--no-ff</code></span></div>
+              <div><span class="fact-number">100%</span><span>local daemon, PWA, worktrees and state</span></div>
+            </div>
+          </div>
+
+          <div class="pillar-grid">
+            <article class="pillar reveal">
+              <span class="pillar-index">01</span>
+              <h3>Isolate</h3>
+              <p>Each task gets a fresh worktree and an <code>oni/&lt;slug&gt;</code> branch. The agent never writes to the base branch.</p>
+            </article>
+            <article class="pillar reveal">
+              <span class="pillar-index">02</span>
+              <h3>Verify</h3>
+              <p>Your acceptance command decides. Failures are fed back into the next attempt. The verifier is restored from the base branch.</p>
+            </article>
+            <article class="pillar reveal">
+              <span class="pillar-index">03</span>
+              <h3>Supervise</h3>
+              <p>Review the diff, files and unified patch from the TUI, desktop or phone. Merge, retry, accept or discard with one action.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="docs" data-section="docs">
-        <div class="section-head reveal">
-          <p class="eyebrow">Documentation</p>
-          <h2>Read the source, not a sales deck.</h2>
-          <p>
-            Everything is in the repository: scope, architecture, TUI keys,
-            sandbox plan, brand rules, and the Juniperus contract.
-          </p>
-        </div>
-
-        <div class="docs-grid">
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni#readme">
-            <span class="card-index">01</span>
-            <h3>README</h3>
-            <p>Install, run, and the full interface map.</p>
-          </a>
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni/blob/master/docs/MVP.md">
-            <span class="card-index">02</span>
-            <h3>MVP &amp; state machine</h3>
-            <p>Scope, guardrails, review states, and roadmap.</p>
-          </a>
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni/blob/master/docs/TUI.md">
-            <span class="card-index">03</span>
-            <h3>TUI guide</h3>
-            <p>Keys, layout, mouse targets, and the route preview.</p>
-          </a>
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni/blob/master/docs/SANDBOX.md">
-            <span class="card-index">04</span>
-            <h3>Sandbox plan</h3>
-            <p>Why worktrees are not a filesystem jail, and what is next.</p>
-          </a>
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni/tree/master/juniperus">
-            <span class="card-index">05</span>
-            <h3>Juniperus</h3>
-            <p>Contract v1, dataset, LoRA/GGUF pipeline, sidecar, and bench.</p>
-          </a>
-          <a class="doc-card reveal" href="https://github.com/Davoassassin27/oni/blob/master/docs/BRAND.md">
-            <span class="card-index">06</span>
-            <h3>Brand</h3>
-            <p>Palette, type, wordmark rules, and the Hannya caveat.</p>
-          </a>
-        </div>
-
-        <div class="install-block reveal" id="install">
-          <div class="install-head">
-            <p class="eyebrow">Install</p>
-            <h2>From zero to a TUI.</h2>
-            <p>
-              Rust 1.88+, Node 22+, git, and an agent CLI. The PWA is embedded in
-              the daemon binary.
+      <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+        <div class="container workflow-layout">
+          <div class="workflow-aside">
+            <p class="eyebrow">02 / THE LOOP</p>
+            <h2 id="workflow-title">Small surface.<br /><span class="accent">Sharp edges.</span></h2>
+            <p class="section-copy">
+              One task, one worktree, one agent. The loop is bounded and visible. Nothing
+              reaches the base branch until you say so.
             </p>
+            <div class="workflow-meter" aria-hidden="true"><span id="workflow-meter-fill"></span></div>
+            <p class="workflow-caption mono" id="workflow-caption">01 — isolate</p>
           </div>
-          <pre class="terminal install-terminal"><code><span class="t-dim"># clone the repo</span>
+
+          <ol class="steps" id="steps">
+            <li class="step is-active" data-step="01" data-caption="01 — isolate">
+              <div class="step-marker"><span>01</span></div>
+              <div class="step-body">
+                <h3>Isolate</h3>
+                <p>The daemon creates a disposable worktree and a branch named after the task. No dirty checkout, no shared branch.</p>
+                <pre class="mini-code"><span class="t-dim">$</span> git worktree add -b <span class="t-gold">oni/add-faq-3f2a1b9c</span> ../wt/3f2a1b9c</pre>
+              </div>
+            </li>
+            <li class="step" data-step="02" data-caption="02 — act">
+              <div class="step-marker"><span>02</span></div>
+              <div class="step-body">
+                <h3>Act</h3>
+                <p>OpenCode, Claude Code or a custom command runs headless inside the worktree. Its output is streamed and persisted.</p>
+                <pre class="mini-code"><span class="t-dim">$</span> opencode run --auto <span class="t-gold">"add an FAQ section"</span></pre>
+              </div>
+            </li>
+            <li class="step" data-step="03" data-caption="03 — verify">
+              <div class="step-marker"><span>03</span></div>
+              <div class="step-body">
+                <h3>Verify</h3>
+                <p>Your command is the gate. If it fails, the tail of the error is re-injected into the next attempt, within the iteration cap.</p>
+                <pre class="mini-code"><span class="t-dim">$</span> npm run build  <span class="t-gold">✓</span>  <span class="t-dim">exit 0</span></pre>
+              </div>
+            </li>
+            <li class="step" data-step="04" data-caption="04 — review">
+              <div class="step-marker"><span>04</span></div>
+              <div class="step-body">
+                <h3>Review</h3>
+                <p>Inspect the real patch, the changed files and the verification output. Sensitive test, CI and config changes block the merge until accepted.</p>
+                <pre class="mini-code"><span class="t-dim">◆</span> review  1 file  <span class="t-gold">+38</span> <span class="t-dim">−2</span>   <span class="t-dim">verification guard ✓</span></pre>
+              </div>
+            </li>
+            <li class="step" data-step="05" data-caption="05 — merge">
+              <div class="step-marker"><span>05</span></div>
+              <div class="step-body">
+                <h3>Merge, retry or discard</h3>
+                <p>Merge with <code>--no-ff</code> only from a clean base branch. Or retry, stop the process tree, accept verification changes, or discard the worktree.</p>
+                <pre class="mini-code"><span class="t-dim">$</span> oni merge 3f2a1b9c  <span class="t-gold">✓</span>  <span class="t-dim">merged into main</span></pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section interfaces" id="interfaces" aria-labelledby="interfaces-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">03 / INTERFACES</p>
+            <h2 id="interfaces-title">One daemon.<br /><span class="accent">Three ways in.</span></h2>
+            <p class="section-copy">The terminal is the cockpit. The PWA is the couch. The CLI is the script. All three speak the same local API.</p>
+          </div>
+
+          <div class="interface-grid">
+            <article class="interface-card reveal" data-tilt>
+              <div class="interface-head">
+                <span class="interface-kicker">Terminal</span>
+                <span class="interface-tag">Ratatui</span>
+              </div>
+              <h3>TUI</h3>
+              <p>Task list, live log, patch, actions and a Juniperus command palette. Opens with <code>oni</code>.</p>
+              <div class="tui-mock" aria-hidden="true">
+                <div class="tui-head"><span class="t-gold">◤ ONI</span><span class="t-dim">v0.1.0</span><span class="dot dot-gold"></span><span class="t-dim">daemon</span><span class="t-dim t-right">0 active · 1 review</span></div>
+                <div class="tui-tabs"><span class="is-on">ALL 4</span><span>ACTIVE 8</span><span>REVIEW 1</span><span>DONE 3</span></div>
+                <div class="tui-row is-selected"><span class="t-dim">▌3f2a1b9c</span><span class="t-gold">REVIEW</span><span class="t-dim">1/3</span><span class="t-cream">Add Path Guard section</span></div>
+                <div class="tui-row"><span class="t-dim"> 0340ad2d</span><span class="t-dim">MERGED</span><span class="t-dim">2/3</span><span class="t-cream">Path Guard section</span></div>
+                <div class="tui-row"><span class="t-dim"> afac645b</span><span class="t-dim">REVIEW</span><span class="t-dim">1/2</span><span class="t-cream">Add contact form</span></div>
+                <div class="tui-foot"><span class="t-gold">m</span> merge <span class="t-gold">s</span> stop <span class="t-gold">?</span> help</div>
+              </div>
+              <p class="interface-note"><span class="mono">oni → ? help</span></p>
+            </article>
+
+            <article class="interface-card reveal" data-tilt>
+              <div class="interface-head">
+                <span class="interface-kicker">Desktop / Phone</span>
+                <span class="interface-tag">PWA</span>
+              </div>
+              <h3>The couch cockpit</h3>
+              <p>Installable, mobile-first, live SSE. Review a patch with one thumb, then merge or stop.</p>
+              <div class="browser-frame">
+                <div class="browser-bar"><span></span><span></span><span></span><em>127.0.0.1:7766</em></div>
+                <img src="assets/brand/pwa-desktop.png" alt="Oni PWA showing a task list with a review task" width="1280" height="900" loading="lazy" decoding="async" />
+              </div>
+              <p class="interface-note"><span class="mono">installable · live SSE</span></p>
+            </article>
+
+            <article class="interface-card reveal" data-tilt>
+              <div class="interface-head">
+                <span class="interface-kicker">Scripts</span>
+                <span class="interface-tag">HTTP + JSON</span>
+              </div>
+              <h3>CLI</h3>
+              <p>Health, projects, tasks, dispatch, watch, logs, patch, merge, stop. JSON output for automation.</p>
+              <pre class="cli-mock"><span class="t-dim">$</span> oni tasks --state review
+<span class="t-dim">ID        STATE   ATT  PROJECT    TITLE</span>
+<span class="t-gold">3f2a1b9c</span>  REVIEW  1/3  landing    Add Path Guard section
+<span class="t-dim">afac645b</span>  REVIEW  2/3  landing    Add contact form
+<span class="t-dim">$</span> oni patch 3f2a1b9c --stat
+<span class="t-gold">+38</span> <span class="t-dim">−2</span>  src/app/faq.tsx</pre>
+              <p class="interface-note"><span class="mono">--json · scriptable</span></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section juniperus" id="juniperus" aria-labelledby="juniperus-title">
+        <div class="container juniperus-layout">
+          <div class="juniperus-copy">
+            <p class="eyebrow">04 / JUNIPERUS</p>
+            <h2 id="juniperus-title">A router,<br /><span class="accent">not another agent.</span></h2>
+            <p class="section-copy">
+              Juniperus is an optional local SLM. It turns a natural-language command into
+              a structured decision, and Oni shows it as a <strong>preview</strong>. It
+              never creates a task, merges a branch or kills a process.
+            </p>
+            <ul class="check-list">
+              <li><span>✓</span> <code>main_direct</code> is refused or downgraded to an isolated worktree.</li>
+              <li><span>✓</span> The deterministic Rust fallback answers when the sidecar is offline.</li>
+              <li><span>✓</span> Contract v1, validated twice, with a bounded iteration cap.</li>
+            </ul>
+            <div class="intent-row" aria-label="Router intents">
+              <span>spawn_agent</span><span>query_status</span><span>merge_worktree</span><span>retry_task</span><span>cancel_task</span><span>discard_task</span>
+            </div>
+            <a class="text-link" href="docs.html#juniperus">Read the router contract <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="router-card" aria-label="Example Juniperus decision">
+            <div class="router-head">
+              <span class="mono t-gold">POST /api/router/route</span>
+              <span class="router-source"><span class="dot dot-gold"></span> fallback</span>
+            </div>
+            <div class="router-input"><span class="t-gold">›</span> merge the pricing task</div>
+            <pre class="router-json">{
+  <span class="j-key">"intent"</span>: <span class="j-str">"merge_worktree"</span>,
+  <span class="j-key">"project_ref"</span>: <span class="j-str">"landing"</span>,
+  <span class="j-key">"task_ref"</span>: <span class="j-str">"3f2a1b9c"</span>,
+  <span class="j-key">"worktree_strategy"</span>: <span class="j-str">"isolated_branch"</span>,
+  <span class="j-key">"loop_status"</span>: <span class="j-str">"needs_human"</span>,
+  <span class="j-key">"max_iterations"</span>: <span class="j-num">1</span>,
+  <span class="j-key">"reasoning"</span>: <span class="j-str">"Merge is an explicit human action."</span>
+}</pre>
+            <div class="router-foot"><span class="badge">preview only</span><span class="mono t-dim">source: fallback · no sidecar</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section docs" id="docs" aria-labelledby="docs-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">05 / DOCS</p>
+            <h2 id="docs-title">Everything is written down.</h2>
+            <p class="section-copy">Architecture, API, TUI keys, scope, security and the router contract. Most long-form docs are in Spanish; the landing and README are in English.</p>
+          </div>
+
+          <div class="docs-toolbar reveal">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="docs-search" type="search" placeholder="Filter docs — API, sandbox, TUI, router…" autocomplete="off" />
+            </label>
+            <div class="filter-row" role="group" aria-label="Filter documentation">
+              <button class="filter-chip is-on" data-filter="all" type="button">All</button>
+              <button class="filter-chip" data-filter="start" type="button">Start</button>
+              <button class="filter-chip" data-filter="build" type="button">Build</button>
+              <button class="filter-chip" data-filter="interfaces" type="button">Interfaces</button>
+              <button class="filter-chip" data-filter="router" type="button">Router</button>
+              <button class="filter-chip" data-filter="project" type="button">Project</button>
+            </div>
+          </div>
+
+          <div class="docs-grid" id="docs-grid">
+            <a class="doc-card reveal" href="docs.html#start" data-tags="start">
+              <span class="doc-cat">Start</span><h3>Quick start</h3><p>Requirements, install, first project, first task.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#architecture" data-tags="build">
+              <span class="doc-cat">Architecture</span><h3>Daemon, runner, clients</h3><p>How the pieces fit and where the state lives.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#api" data-tags="build">
+              <span class="doc-cat">API</span><h3>REST + SSE</h3><p>Projects, tasks, patches, events and errors.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#tui" data-tags="interfaces">
+              <span class="doc-cat">Interfaces</span><h3>TUI + CLI</h3><p>Keys, layout, commands and scripting.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#juniperus" data-tags="router">
+              <span class="doc-cat">Router</span><h3>Juniperus contract v1</h3><p>Intents, safety rules, fallback and pipeline.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#security" data-tags="project">
+              <span class="doc-cat">Security</span><h3>Worktree vs. sandbox</h3><p>What isolation does and does not protect.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#scope" data-tags="project">
+              <span class="doc-cat">Project</span><h3>MVP + roadmap</h3><p>Scope, state machine, milestones and out-of-scope.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="doc-card reveal" href="docs.html#brand" data-tags="project">
+              <span class="doc-cat">Brand</span><h3>Palette, type, marks</h3><p>Sumi, hueso, kintsugi, vermilion. Licensing caveat.</p><span class="doc-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="docs-empty" id="docs-empty" hidden>No docs match that filter.</p>
+          <a class="text-link docs-more" href="docs.html">Open the documentation hub <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="section install" id="install" aria-labelledby="install-title">
+        <div class="container install-layout">
+          <div class="install-copy">
+            <p class="eyebrow">06 / INSTALL</p>
+            <h2 id="install-title">Clone it.<br /><span class="accent">Run the loop.</span></h2>
+            <p class="section-copy">
+              You need Rust 1.88+, Node 22+, git and at least one agent CLI. The daemon
+              and the PWA run on your machine; data lives in <code>~/.oni</code>.
+            </p>
+            <ul class="check-list requirements">
+              <li><span>✓</span> Rust 1.88+</li>
+              <li><span>✓</span> Node 22+</li>
+              <li><span>✓</span> OpenCode, Claude Code or a custom command</li>
+              <li><span>○</span> Optional: Python 3.11 + uv for Juniperus</li>
+            </ul>
+          </div>
+
+          <div class="install-panel">
+            <div class="code-tabs" role="tablist" aria-label="Install platforms">
+              <button class="code-tab is-on" id="tab-unix" role="tab" aria-selected="true" aria-controls="panel-unix" data-tab="unix" type="button">macOS / Linux</button>
+              <button class="code-tab" id="tab-windows" role="tab" aria-selected="false" aria-controls="panel-windows" data-tab="windows" type="button">Windows</button>
+              <button class="code-tab" id="tab-tui" role="tab" aria-selected="false" aria-controls="panel-tui" data-tab="tui" type="button">TUI only</button>
+            </div>
+            <div class="code-panel is-on" id="panel-unix" role="tabpanel" aria-labelledby="tab-unix" data-panel="unix">
+              <button class="copy-button" type="button" data-copy-target="code-unix">Copy</button>
+              <pre id="code-unix"><span class="t-dim"># build the PWA, then start the daemon</span>
 git clone https://github.com/Davoassassin27/oni
 cd oni
-
-<span class="t-dim"># build the embedded PWA and the daemon</span>
 npm install
 npm run build
-cargo build --release --manifest-path oni-daemon/Cargo.toml
-
-<span class="t-dim"># terminal 1: run the daemon</span>
-./oni-daemon/target/release/oni-daemon
-
-<span class="t-dim"># terminal 2: install and open the TUI</span>
+cargo run --manifest-path oni-daemon/Cargo.toml</pre>
+            </div>
+            <div class="code-panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" data-panel="windows" hidden>
+              <button class="copy-button" type="button" data-copy-target="code-windows">Copy</button>
+              <pre id="code-windows"><span class="t-dim"># PowerShell</span>
+git clone https://github.com/Davoassassin27/oni
+cd oni
+npm install
+npm run build
+cargo run --manifest-path oni-daemon\Cargo.toml</pre>
+            </div>
+            <div class="code-panel" id="panel-tui" role="tabpanel" aria-labelledby="tab-tui" data-panel="tui" hidden>
+              <button class="copy-button" type="button" data-copy-target="code-tui">Copy</button>
+              <pre id="code-tui"><span class="t-dim"># the daemon must be running</span>
 cargo install --path oni-daemon --bin oni --locked
-oni</code></pre>
+oni</pre>
+            </div>
+            <p class="install-note"><span class="dot dot-gold"></span> Then open <code>http://127.0.0.1:7766</code> or run <code>oni</code> in a second terminal.</p>
+          </div>
         </div>
       </section>
 
-      <section class="section split" id="principles" data-section="principles">
-        <div class="section-head reveal">
-          <p class="eyebrow">Principles</p>
-          <h2>Boring where it matters.</h2>
+      <section class="section status" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">07 / STATUS</p>
+            <h2 id="status-title">Early, honest, usable.</h2>
+            <p class="section-copy">The walking skeleton is real. The sharp edges are documented. No auto-merge, no cloud, no fake production claims.</p>
+          </div>
+          <div class="roadmap-grid">
+            <article class="roadmap-card is-now reveal">
+              <span class="status-badge">Now · v0.1.0</span>
+              <h3>Walking skeleton</h3>
+              <ul>
+                <li>Worktree + branch per task</li>
+                <li>OpenCode end-to-end</li>
+                <li>Verify → retry loop</li>
+                <li>Patch review + human merge</li>
+                <li>TUI, PWA and CLI</li>
+              </ul>
+            </article>
+            <article class="roadmap-card reveal">
+              <span class="status-badge status-next">Next · v0.2</span>
+              <h3>Trust and daily use</h3>
+              <ul>
+                <li>Windows/macOS/Linux CI matrix</li>
+                <li>Task creation from the TUI</li>
+                <li>Web Push for review</li>
+                <li>Sandbox runner for untrusted agents</li>
+                <li>Multiple verifiers per project</li>
+              </ul>
+            </article>
+            <article class="roadmap-card reveal">
+              <span class="status-badge status-later">Later · v0.3</span>
+              <h3>Router and scale</h3>
+              <ul>
+                <li>Trained Juniperus GGUF + bench</li>
+                <li>Shadow mode in the PWA</li>
+                <li>SQLite history</li>
+                <li>PR / patch export</li>
+                <li>Optional multi-agent experiments</li>
+              </ul>
+            </article>
+          </div>
+          <p class="status-note reveal">Known gap: worktrees isolate Git, not the filesystem. Read <a href="docs.html#security">the sandbox note</a> before running untrusted agents.</p>
         </div>
-        <ul class="principle-list reveal">
-          <li><span>01</span> No agent writes to the base branch.</li>
-          <li><span>02</span> Verification is mandatory before review.</li>
-          <li><span>03</span> The verifier is restored from the base branch.</li>
-          <li><span>04</span> Merge is always a human action.</li>
-          <li><span>05</span> No accounts, no cloud, no telemetry.</li>
-          <li><span>06</span> Mobile first, one hand, 44 px targets.</li>
-        </ul>
       </section>
     </main>
 
-    <footer class="site-footer" id="footer">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>ONI</span>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img class="lockup lockup-dark" src="assets/brand/oni-lockup.svg" alt="Oni" width="140" height="44" loading="lazy" />
+          <img class="lockup lockup-light" src="assets/brand/oni-lockup-light.svg" alt="Oni" width="140" height="44" loading="lazy" />
+          <p>A local-first agentic development environment.<br />Your machine works. Your phone supervises.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#why">Why Oni</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#interfaces">Interfaces</a>
+          <a href="#juniperus">Juniperus</a>
+        </div>
+        <div class="footer-col">
+          <h4>Docs</h4>
+          <a href="docs.html#start">Quick start</a>
+          <a href="docs.html#architecture">Architecture</a>
+          <a href="docs.html#api">API</a>
+          <a href="docs.html#tui">TUI</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/Davoassassin27/oni">GitHub</a>
+          <a href="https://github.com/Davoassassin27/oni/blob/master/LICENSE">License</a>
+          <a href="https://github.com/Davoassassin27/oni/blob/master/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/Davoassassin27/oni/security/policy">Security</a>
+        </div>
       </div>
-      <p>
-        Open source under MIT. Brand assets excluded.
-        <a href="https://github.com/Davoassassin27/oni">Source</a> ·
-        <a href="#docs">Docs</a>
-      </p>
-      <p class="mono">© <span id="year">2026</span> Oni · v0.1.0</p>
+      <div class="container footer-bottom">
+        <p>© <span id="year">2026</span> Oni contributors. Code MIT; name, marks and brand assets reserved.</p>
+        <p class="mono">SUMI · HUESO · KINTSUGI · VERMILION</p>
+      </div>
     </footer>
   </body>
 </html>

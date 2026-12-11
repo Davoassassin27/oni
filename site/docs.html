@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Oni documentation: quick start, architecture, API, TUI, agents, Juniperus, security and project scope."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Documentation — Oni</title>
+    <link rel="canonical" href="https://davoassassin27.github.io/oni/docs.html" />
+    <link rel="icon" href="assets/brand/oni-favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Oni documentation" />
+    <meta
+      property="og:description"
+      content="Quick start, architecture, API, TUI, agents, Juniperus and security."
+    />
+    <meta property="og:url" content="https://davoassassin27.github.io/oni/docs.html" />
+    <meta property="og:image" content="https://davoassassin27.github.io/oni/assets/og.png" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Oni home">
+          <img class="lockup lockup-dark" src="assets/brand/oni-lockup.svg" alt="Oni" width="140" height="44" />
+          <img class="lockup lockup-light" src="assets/brand/oni-lockup-light.svg" alt="Oni" width="140" height="44" />
+        </a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="index.html#why">Why Oni</a>
+          <a href="index.html#workflow">Workflow</a>
+          <a href="index.html#interfaces">Interfaces</a>
+          <a href="index.html#juniperus">Juniperus</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+            <span class="theme-toggle-glyph" aria-hidden="true">◐</span>
+          </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span>
+          </button>
+          <a class="button button-small button-ghost header-gh" href="https://github.com/Davoassassin27/oni">
+            <span class="gh-star" aria-hidden="true">☆</span> GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <div class="docs-hero">
+          <div>
+            <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> MANUAL / v0.1.0</p>
+            <h1>Documentation.</h1>
+          </div>
+          <p class="section-copy">
+            Start with the loop, then read the contract. The long-form docs live in the
+            repository; this page is the map. Most deep docs are in Spanish, the landing
+            and README in English. Both are welcome to improve.
+          </p>
+        </div>
+      </div>
+
+      <div class="container docs-shell">
+        <aside class="docs-side" aria-label="Documentation navigation">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="docs-nav-search" type="search" placeholder="Filter this page…" autocomplete="off" />
+          </label>
+          <nav class="docs-nav">
+            <span class="nav-label">Get started</span>
+            <a href="#start">Quick start</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#agents">Agents</a>
+
+            <span class="nav-label">Interfaces</span>
+            <a href="#tui">TUI</a>
+            <a href="#cli">CLI</a>
+            <a href="#api">API</a>
+
+            <span class="nav-label">Router</span>
+            <a href="#juniperus">Juniperus</a>
+            <a href="#contract">Contract v1</a>
+
+            <span class="nav-label">Project</span>
+            <a href="#security">Security &amp; sandbox</a>
+            <a href="#scope">Scope &amp; roadmap</a>
+            <a href="#brand">Brand &amp; license</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+          </nav>
+        </aside>
+
+        <div class="docs-content">
+          <nav class="docs-mobile-nav" aria-label="Documentation sections">
+            <a href="#start">Start</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#tui">TUI</a>
+            <a href="#cli">CLI</a>
+            <a href="#api">API</a>
+            <a href="#juniperus">Juniperus</a>
+            <a href="#security">Security</a>
+            <a href="#scope">Roadmap</a>
+          </nav>
+
+          <section class="docs-section" id="start" data-doc-section>
+            <span class="docs-kicker">01 / GET STARTED</span>
+            <h2>Quick start</h2>
+            <p>
+              Oni is a local daemon plus clients. The daemon executes agents and owns
+              git; the PWA and TUI supervise. You need Rust 1.88+, Node 22+, git and at
+              least one agent CLI in your <code>PATH</code>.
+            </p>
+            <pre><code>git clone https://github.com/Davoassassin27/oni
+cd oni
+npm install
+npm run build
+cargo run --manifest-path oni-daemon/Cargo.toml</code></pre>
+            <p>
+              In a second terminal, install the client and open the TUI:
+            </p>
+            <pre><code>cargo install --path oni-daemon --bin oni --locked
+oni</code></pre>
+            <p>
+              The PWA is served at <code>http://127.0.0.1:7766</code>. State lives in
+              <code>~/.oni</code> (<code>C:\Users\&lt;you&gt;\.oni</code> on Windows).
+              First run: add a project with its path, base branch, verification command
+              and agent preset, then create a task.
+            </p>
+            <p><strong>Windows notes:</strong> use PowerShell for the daemon path; if
+              <code>cargo run</code> cannot replace the binary because the daemon is
+              running, stop it first or run <code>oni-daemon\target\debug\oni-daemon.exe</code>
+              directly.</p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni#quick-start">README quick start</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/FAQ.md">FAQ</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="architecture" data-doc-section>
+            <span class="docs-kicker">02 / ARCHITECTURE</span>
+            <h2>Daemon, runner, clients</h2>
+            <p>
+              The daemon is a Rust binary (Axum + Tokio) with a REST + SSE API. A task
+              runner owns the state machine, spawns the agent in a worktree, streams the
+              log, runs the acceptance command and retries within a bound. The PWA is
+              embedded in the binary; the TUI and CLI are HTTP clients.
+            </p>
+            <pre><code>PWA / TUI / CLI
+      │  REST + SSE
+      ▼
+  oni-daemon ──► git worktree + agent CLI
+      │               │
+      ├── JSON store  └── verify + retry
+      └── Juniperus preview (optional sidecar + fallback)</code></pre>
+            <table>
+              <thead><tr><th>Component</th><th>Path</th></tr></thead>
+              <tbody>
+                <tr><td>API + auth</td><td><code>oni-daemon/src/api.rs</code></td></tr>
+                <tr><td>Runner + verify loop</td><td><code>oni-daemon/src/runner.rs</code></td></tr>
+                <tr><td>Git worktrees and diffs</td><td><code>oni-daemon/src/git.rs</code></td></tr>
+                <tr><td>Persistent state</td><td><code>oni-daemon/src/store.rs</code></td></tr>
+                <tr><td>TUI</td><td><code>oni-tui/</code></td></tr>
+                <tr><td>PWA</td><td><code>clients/pwa/</code></td></tr>
+                <tr><td>Router + fallback</td><td><code>oni-daemon/src/router.rs</code>, <code>juniperus/</code></td></tr>
+              </tbody>
+            </table>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/ARCHITECTURE.md">Full architecture</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/MVP.md">MVP + state machine</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="agents" data-doc-section>
+            <span class="docs-kicker">03 / AGENTS</span>
+            <h2>Agents and presets</h2>
+            <p>
+              Oni is the supervision layer, not the agent. The preset decides how the
+              prompt is delivered. OpenCode is exercised end-to-end; Claude Code is
+              implemented but not yet exercised in CI. A custom command receives the
+              prompt on stdin and runs in the worktree.
+            </p>
+            <table>
+              <thead><tr><th>Preset</th><th>Command</th></tr></thead>
+              <tbody>
+                <tr><td>OpenCode</td><td><code>opencode run --auto &lt;prompt&gt;</code></td></tr>
+                <tr><td>Claude Code</td><td><code>claude -p &lt;prompt&gt; --permission-mode acceptEdits</code></td></tr>
+                <tr><td>Custom</td><td>your shell command, prompt on stdin</td></tr>
+              </tbody>
+            </table>
+            <div class="callout warn"><strong>Isolation is Git-level.</strong> The agent
+              runs with your permissions and can write outside its worktree. Use a
+              container, WSL or a VM for untrusted agents.</div>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni#agent-presets">Presets</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/SANDBOX.md">Sandbox design</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="tui" data-doc-section>
+            <span class="docs-kicker">04 / INTERFACES</span>
+            <h2>TUI</h2>
+            <p>
+              <code>oni</code> without a subcommand opens the Ratatui dashboard. It polls
+              the daemon, streams the task log, shows the unified patch and can stop,
+              retry, merge, accept verification changes or discard.
+            </p>
+            <table>
+              <thead><tr><th>Key</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><code>j</code> / <code>k</code></td><td>Move selection</td></tr>
+                <tr><td><code>Tab</code>, <code>1</code>–<code>5</code></td><td>Filter: all, active, review, done, failed</td></tr>
+                <tr><td><code>f</code></td><td>Search tasks</td></tr>
+                <tr><td><code>p</code></td><td>Project filter</td></tr>
+                <tr><td><code>:</code> or <code>/</code></td><td>Juniperus route preview</td></tr>
+                <tr><td><code>v</code></td><td>Unified patch</td></tr>
+                <tr><td><code>m</code> / <code>s</code> / <code>t</code> / <code>d</code></td><td>Merge, stop, retry, discard</td></tr>
+                <tr><td><code>a</code></td><td>Accept verification-sensitive changes</td></tr>
+                <tr><td><code>?</code></td><td>Help overlay</td></tr>
+              </tbody>
+            </table>
+            <p>
+              The TUI is a plain HTTP client: it works over SSH or Tailscale. The splash
+              uses the pixel hannya and respects <code>--no-intro</code> /
+              <code>ONI_TUI_INTRO=0</code>.
+            </p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/TUI.md">TUI keys and layout</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="cli" data-doc-section>
+            <span class="docs-kicker">05 / SCRIPTING</span>
+            <h2>CLI</h2>
+            <p>
+              Every TUI action has a one-shot command with JSON output for automation.
+              IDs can be abbreviated to eight characters. Use <code>--url</code> /
+              <code>ONI_URL</code> and <code>--token</code> / <code>ONI_TOKEN</code> for
+              remote or token-protected daemons.
+            </p>
+            <pre><code>oni health
+oni projects
+oni tasks --state review
+oni task &lt;id&gt;
+oni log &lt;id&gt; --tail 40
+oni new --project &lt;project&gt; --watch "add an FAQ section"
+oni patch &lt;id&gt; --stat
+oni accept &lt;id&gt;
+oni merge &lt;id&gt;
+oni stop &lt;id&gt;
+oni discard &lt;id&gt;
+oni route "merge the pricing task"</code></pre>
+            <p><code>--json</code> is global and prints the raw API payload.</p>
+          </section>
+
+          <section class="docs-section" id="api" data-doc-section>
+            <span class="docs-kicker">06 / API</span>
+            <h2>REST + SSE</h2>
+            <p>
+              All routes live under <code>/api</code>. If <code>ONI_TOKEN</code> is set,
+              send a bearer token; SSE also accepts <code>?token=</code>. There is no
+              CORS: the API is same-origin and local-only by design.
+            </p>
+            <table>
+              <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>GET</td><td><code>/api/health</code></td><td>Daemon status and counts</td></tr>
+                <tr><td>GET/POST</td><td><code>/api/projects</code></td><td>List / create projects</td></tr>
+                <tr><td>PUT/DELETE</td><td><code>/api/projects/:id</code></td><td>Edit / remove</td></tr>
+                <tr><td>GET/POST</td><td><code>/api/tasks</code></td><td>List / dispatch</td></tr>
+                <tr><td>GET</td><td><code>/api/tasks/:id/log</code></td><td>Full log</td></tr>
+                <tr><td>GET</td><td><code>/api/tasks/:id/patch</code></td><td>Unified patch (≤512 KB)</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/:id/stop</code></td><td>Kill process tree</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/:id/merge</code></td><td>Human merge</td></tr>
+                <tr><td>POST</td><td><code>/api/router/route</code></td><td>Juniperus preview</td></tr>
+                <tr><td>GET</td><td><code>/api/events</code></td><td>SSE task/log/project events</td></tr>
+              </tbody>
+            </table>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/API.md">Full API reference</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="juniperus" data-doc-section>
+            <span class="docs-kicker">07 / ROUTER</span>
+            <h2>Juniperus</h2>
+            <p>
+              Juniperus is an optional local SLM router. It turns a natural-language
+              command into a validated decision and returns it as a preview. Oni
+              re-sanitizes it and never executes it. If the sidecar is missing or fails,
+              the deterministic Rust fallback answers.
+            </p>
+            <pre><code>cd juniperus
+uv sync --extra dev
+uv run juniperus serve --backend mock --port 7767
+
+# another terminal
+export ONI_JUNIPERUS_URL=http://127.0.0.1:7767
+oni route "merge the pricing task"</code></pre>
+            <p>
+              The contract, dataset, LoRA/GGUF pipeline, sidecar and bench live in
+              <code>juniperus/</code>. The release does not include trained weights; the
+              contract and the fallback work without them.
+            </p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/juniperus/README.md">Juniperus README</a>
+              <a href="https://huggingface.co/Davoassassin27/juniperus-router">Model card</a>
+              <a href="https://huggingface.co/datasets/Davoassassin27/juniperus-router-dataset">Dataset</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="contract" data-doc-section>
+            <span class="docs-kicker">08 / CONTRACT</span>
+            <h2>Contract v1</h2>
+            <p>
+              The output is one JSON object: <code>intent</code>,
+              <code>agent_target</code>, <code>worktree_strategy</code>,
+              <code>branch_name</code>, <code>project_ref</code>, <code>task_ref</code>,
+              <code>task_prompt</code>, <code>loop_status</code>,
+              <code>max_iterations</code>, <code>success_criterion</code> and
+              <code>reasoning</code>.
+            </p>
+            <ul>
+              <li><code>main_direct</code> is not a valid output. It is downgraded to an isolated worktree and <code>needs_human</code>.</li>
+              <li><code>branch_name</code> always starts with <code>oni/</code>.</li>
+              <li><code>max_iterations</code> is clamped to 1..6.</li>
+              <li>Task actions require <code>task_ref</code>; otherwise the decision asks for a human.</li>
+              <li>The decision is preview-only; it never creates, merges or kills anything.</li>
+            </ul>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/juniperus/docs/CONTRACT.md">Contract v1</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/juniperus/docs/PIPELINE.md">Dataset + training</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="security" data-doc-section>
+            <span class="docs-kicker">09 / SECURITY</span>
+            <h2>Security and sandbox</h2>
+            <p>
+              The daemon executes commands by design. It binds to localhost by default,
+              has no CORS, and optionally protects the API with a bearer token. Do not
+              expose it to the internet; use Tailscale or a VPN for remote access.
+            </p>
+            <p>
+              Worktree isolation protects the base branch, not the host filesystem. A
+              controlled probe wrote files outside the worktree with absolute paths and
+              <code>..</code>; Oni did not see them in the diff. For untrusted agents,
+              run the agent in a container, WSL or VM with only the worktree mounted.
+            </p>
+            <div class="callout warn"><strong>Never auto-merge.</strong> Oni requires a
+              human merge and blocks sensitive test/CI/config changes until a human
+              accepts them explicitly.</div>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/SECURITY.md">Security policy</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/SANDBOX.md">Sandbox design</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="scope" data-doc-section>
+            <span class="docs-kicker">10 / PROJECT</span>
+            <h2>Scope and roadmap</h2>
+            <p>
+              v0.1 is a walking skeleton: project → worktree → agent → verify →
+              retry → review → merge/discard, with a PWA, TUI and CLI. The next steps
+              are trust and daily use: CI matrix, TUI task creation, Web Push, a sandbox
+              runner and multiple verifiers. The router and SQLite history come after
+              the loop is boring.
+            </p>
+            <p>
+              Deliberately out of scope: cloud accounts, auto-merge, multi-agent DAGs as
+              the default, an interactive PTY as the primary interface, and a filesystem
+              sandbox made of prompt sanitization.
+            </p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/ROADMAP.md">Roadmap</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/MVP.md">MVP</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/DOGFOOD.md">Dogfood notes</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="brand" data-doc-section>
+            <span class="docs-kicker">11 / BRAND</span>
+            <h2>Brand and license</h2>
+            <p>
+              Code and documentation are MIT. The Oni name, wordmark, hannya mark, brand
+              book and visual assets are not covered by MIT; see
+              <code>TRADEMARKS.md</code>. The hannya derives from a Noun Project
+              reference and needs licensing or a manual redraw before commercial or
+              trademark use.
+            </p>
+            <p>
+              The visual system is flat: sumi <code>#0B0B0C</code>, hueso
+              <code>#F3EFE6</code>, kintsugi <code>#C9A227</code>, ceniza
+              <code>#8B857A</code>, vermilion <code>#E23B2E</code>. No gradients, glows
+              or shadows; gold is an accent, vermilion is semantic.
+            </p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/blob/master/docs/BRAND.md">Brand guide</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/TRADEMARKS.md">Trademarks</a>
+              <a href="https://github.com/Davoassassin27/oni/blob/master/LICENSE">MIT license</a>
+            </div>
+          </section>
+
+          <section class="docs-section" id="troubleshooting" data-doc-section>
+            <span class="docs-kicker">12 / TROUBLESHOOTING</span>
+            <h2>Troubleshooting</h2>
+            <table>
+              <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+              <tbody>
+                <tr><td><code>cannot reach the Oni daemon</code></td><td>Start the daemon; check <code>ONI_URL</code> and the port.</td></tr>
+                <tr><td>401 from the API</td><td>Set <code>ONI_TOKEN</code> in the daemon and the token in Settings / CLI.</td></tr>
+                <tr><td>Agent exits immediately</td><td>Run the preset command manually in the worktree; check that the CLI is in <code>PATH</code>.</td></tr>
+                <tr><td>Merge refused</td><td>The base branch must be checked out and the repo clean; sensitive changes need <code>oni accept</code>.</td></tr>
+                <tr><td>PWA cannot install</td><td>Service workers require HTTPS; use Tailscale Serve or a TLS proxy.</td></tr>
+                <tr><td>Juniperus unreachable</td><td>Check <code>/api/router/status</code>; the fallback still works.</td></tr>
+              </tbody>
+            </table>
+            <p>For a bug, open an issue with the task log and the output of <code>oni --version</code>.</p>
+            <div class="doc-actions">
+              <a href="https://github.com/Davoassassin27/oni/issues/new/choose">Open an issue</a>
+              <a href="https://github.com/Davoassassin27/oni/discussions">Discussions</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img class="lockup lockup-dark" src="assets/brand/oni-lockup.svg" alt="Oni" width="140" height="44" loading="lazy" />
+          <img class="lockup lockup-light" src="assets/brand/oni-lockup-light.svg" alt="Oni" width="140" height="44" loading="lazy" />
+          <p>A local-first agentic development environment.<br />Your machine works. Your phone supervises.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#why">Why Oni</a>
+          <a href="index.html#workflow">Workflow</a>
+          <a href="index.html#interfaces">Interfaces</a>
+          <a href="index.html#juniperus">Juniperus</a>
+        </div>
+        <div class="footer-col">
+          <h4>Docs</h4>
+          <a href="docs.html#start">Quick start</a>
+          <a href="docs.html#architecture">Architecture</a>
+          <a href="docs.html#api">API</a>
+          <a href="docs.html#tui">TUI</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/Davoassassin27/oni">GitHub</a>
+          <a href="https://github.com/Davoassassin27/oni/blob/master/LICENSE">License</a>
+          <a href="https://github.com/Davoassassin27/oni/blob/master/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/Davoassassin27/oni/security/policy">Security</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© <span id="year">2026</span> Oni contributors. Code MIT; name, marks and brand assets reserved.</p>
+        <p class="mono">SUMI · HUESO · KINTSUGI · VERMILION</p>
+      </div>
+    </footer>
+  </body>
+</html>

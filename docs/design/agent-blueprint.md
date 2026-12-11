@@ -1,4 +1,10 @@
-# ONI (鬼) — System Blueprint & AI Agent Context
+# ONI (鬼) — System Blueprint (historical design document)
+
+> **Status:** early design notes, kept for context. The implementation moved on:
+> Oni uses REST + SSE instead of WebSockets, the git CLI instead of `git2`, an
+> optional Juniperus HTTP sidecar instead of FFI, and no PTY. See
+> [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) and [`docs/MVP.md`](../MVP.md) for
+> the current design.
 
 ## 1. Visión General del Proyecto
 **Oni** es un Agentic Development Environment (ADE) headless, ultraliviano y mobile-first diseñado en **Rust**. Su objetivo principal es orquestar múltiples agentes de código (Claude Code, OpenCode, Aider) en **Git Worktrees** aislados, ofreciendo ejecución continua mediante loops autónomos de verificación ("flujos infinitos") y supervisión remota en tiempo real desde una interfaz PWA táctil.

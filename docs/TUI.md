@@ -19,52 +19,54 @@ oni
 binario suelto `oni-tui` sigue disponible. Acepta `--url`/`ONI_URL`,
 `--token`/`ONI_TOKEN`, `--interval` (segundos de refresh) y `--no-intro`.
 
-## Juniperus
+## Splash
 
-`:` o `/` abren el command palette. Escribí un pedido en lenguaje natural y
-presioná Enter:
+La TUI abre con la **hannya pixelada** del brand book, dibujada en oro sobre
+sumi, seguida del wordmark de terminal y el descriptor
+`AGENTIC DEVELOPMENT ENVIRONMENT`. La animación dura menos de un segundo y se
+puede saltear con cualquier tecla.
 
-```text
-:mergeá la tarea 0340ad2d
-```
-
-La TUI consulta `POST /api/router/route` y muestra la decisión completa:
-source/backend/model, intent, proyecto, agente, modelo, worktree strategy,
-branch, loop, criterio de éxito, prompt y razonamiento. Es **preview only**:
-no crea tareas, no mergea y no ejecuta nada.
-
-## Intro y cierre
-
-La TUI usa **TerminalTextEffects** para una entrada con la hannya ASCII blanca y
-el wordmark ONI, y un cierre corto al salir:
-
-```bash
-uv tool install terminaltexteffects
-# o: pipx install terminaltexteffects
-```
-
-- `--no-intro` o `ONI_TUI_INTRO=0` desactivan intro y cierre.
-- `ONI_TTE_BIN` apunta a un binario específico.
-- Si TTE no está instalado, la TUI arranca directo, sin error.
-- La hannya también aparece en la ayuda (`?`).
+- `--no-intro` o `ONI_TUI_INTRO=0` la desactivan.
+- No requiere `tte`, Python ni binarios externos.
+- Si el terminal es chico, usa la hannya de 16 columnas o entra directo.
+- `prefers-reduced-motion` no aplica a terminales; el control es la variable de
+  entorno.
 
 ## Layout
 
 ```text
-◆ ONI  v0.1.0  ● daemon   ·  0 active  1 review  ? help
-project all projects   filter ALL   12 tasks · 1 project
-──────────────────────────────────────────────────────────────
-TASKS                         │ TASK                        REVIEW
-▌ 0340ad2d REVIEW    1/3 !    │ Verification guard demo
-  Verification guard demo     │ oni-demo-page · Custom · 1/3
-  afac645b MERGED    1/2      │ branch  oni/...
-  Add contact form            │ ! verification files changed
-                              │ merge blocked · press a
-                              │ changes 2 files +6 −0
-                              │ log · ...
-──────────────────────────────────────────────────────────────
-j/k move · Tab filter · p project · r refresh · v patch · m merge ...
+ ◤ ONI  v0.1.0   ● daemon   ⠋ 0 active   1 review   updated 2s ago
+ project all projects   filter REVIEW   12 tasks · 1 project
+────────────────────────────────────────────────────────────────────────
+ TASKS  ALL 4  ACT 8  REV 1  DONE 3  FAIL 0
+────────────────────────────────────────────
+▌ 3f2a1b9c ◆ REVIEW  1/3 !                 │ Verification guard demo
+  Add Path Guard section  landing           │ ◆ REVIEW  landing · OpenCode · attempt 1/3
+                                            │
+                                            │  branch     oni/path-guard-3f2a1b9c
+                                            │  base       main
+                                            │  acceptance node verify.mjs
+                                            │  updated    2026-11-24T00:01:00Z
+                                            │
+                                            │ │ ! verification files changed  verify.mjs
+                                            │ │ merge blocked · press a to accept explicitly
+                                            │
+                                            │  changes 1 files  +1 -0   v patch
+                                            │  log  1-6/6 ───────────────────────────────
+                                            │  == oni ==
+                                            │  verifier verify.mjs restored from main
+                                            │  verify: feature.txt ok
+                                            │  == warn ==
+                                            │  verification-sensitive files changed
+                                            │
+                                            │  next   m merge  v patch  a accept  d discard
+────────────────────────────────────────────────────────────────────────
+ j/k move  Tab filter  f search  p project  : route  v patch  ? help  q quit
 ```
+
+La lista y el detalle están alineados. El detalle muestra branch, base,
+acceptance, diff, aviso de verificación y el log en vivo. El footer es
+contextual: cambia según la tarea seleccionada.
 
 ## Teclas
 
@@ -73,41 +75,44 @@ j/k move · Tab filter · p project · r refresh · v patch · m merge ...
 | `j` / `k`, `↑` / `↓` | Mover selección. |
 | `g` / `G`, Home/End | Primera / última tarea. |
 | `Tab`, `1`–`5` | Filtrar: ALL, ACTIVE, REVIEW, DONE, FAILED. |
-| `p` | Abrir el selector de proyecto. |
+| `p` | Selector de proyecto. |
 | `f` | Buscar por título, proyecto o branch. |
 | `:` o `/` | Command palette de Juniperus; muestra la decisión en preview. |
 | `r` | Refrescar ahora. |
-| `v` | Ver el patch unificado de la tarea. |
+| `v` | Ver el patch unificado. |
 | `J` / `K`, PgUp/PgDn | Scrollear el log. |
 | `m` | Merge (con confirmación; bloqueado si hay cambios sensibles sin aceptar). |
 | `d` | Discard (con confirmación). |
 | `s` | Stop del agente (con confirmación). |
 | `t` | Retry (con confirmación). |
 | `a` | Aceptar cambios de verificación. |
-| `?` | Ayuda. |
+| `?` | Ayuda con la hannya y el mapa de teclas. |
 | `q` | Cerrar overlay o salir. |
+| `Ctrl+C` | Salir inmediatamente. |
 
-## Colores
+## Juniperus
 
-- Fondo sumi, texto hueso, acento kintsugi.
-- Fail/stop/peligro en vermilion.
-- El estado de cada tarea se colorea en la lista; `!` marca verificación
-  sensible sin aceptar.
-- Los logs resaltan `== verify` en oro, `-` en vermilion y `+` en oro.
+`:` o `/` abren el command palette. Escribí un pedido en lenguaje natural y
+presioná Enter:
 
-## Intro con TTE
-
-Si `tte` (TerminalTextEffects) está instalado, la TUI reproduce una animación
-`decrypt` con el wordmark ONI antes de entrar al dashboard:
-
-```bash
-uv tool install terminaltexteffects
-# o: pipx install terminaltexteffects
+```text
+:merge the pricing task
 ```
 
-- `--no-intro` o `ONI_TUI_INTRO=0` la desactivan.
-- `ONI_TTE_BIN` apunta a un binario específico.
-- Si TTE no está instalado, la TUI arranca directo, sin error.
+La TUI consulta `POST /api/router/route` y muestra la decisión completa:
+`source`, backend, modelo, intent, proyecto, agente, worktree strategy, branch,
+loop, criterio, prompt y razonamiento. Es **preview only**: no crea tareas, no
+mergea y no ejecuta nada.
+
+## Estados y colores
+
+- Fondo sumi, texto hueso, acento kintsugi.
+- `acting` / `verifying` / `retrying`: oro.
+- `review`: hueso.
+- `failed` / `stopped`: vermilion.
+- `merged` / `discarded`: ceniza.
+- `!` marca verificación sensible sin aceptar; el merge queda bloqueado.
+- Los logs resaltan `== verify` en oro, `-` en vermilion y `+` en oro.
 
 ## Remote
 
@@ -127,3 +132,5 @@ proxy TLS. El daemon puede quedar en `127.0.0.1` y el proxy manejar el acceso.
 - El patch se corta a 512 KB, igual que la API.
 - La verificación sensible se detecta por heurística; el review humano sigue
   siendo obligatorio.
+- La lista refresca cada `--interval` segundos; el log se actualiza con el
+  mismo ciclo.

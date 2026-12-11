@@ -23,8 +23,8 @@ OpenCode real y un modelo gratuito:
 - PWA embebida en el binario: un solo ejecutable sirve API y app.
 - CLI `oni` como cliente de la API: health, projects, tasks, task, log, new,
   watch, patch, stop, retry, merge y discard.
-- TUI en Ratatui: lista, detalle, log en vivo, patch y acciones; intro opcional
-  con TerminalTextEffects.
+- TUI en Ratatui: lista, detalle, log en vivo, patch y acciones; splash de la
+  hannya pixelada y navegación tipo OpenCode/Claude Code.
 - Router Juniperus: contrato v1, dataset sintético, scripts de LoRA/GGUF,
   bench, sidecar HTTP y endpoint de preview `POST /api/router/route` con
   fallback determinístico. El GGUF entrenado no se distribuye en el repo.

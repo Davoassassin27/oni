@@ -8,9 +8,13 @@ mobile-first PWA for supervision.
 
 Read first:
 
+- `docs/README.md` — documentation index.
+- `docs/ARCHITECTURE.md` — components, lifecycle and boundaries.
 - `docs/MVP.md` — scope, state machine, guardrails, roadmap.
+- `docs/API.md` — REST + SSE contract.
+- `docs/TUI.md` — terminal keys, layout and splash.
 - `docs/BRAND.md` — palette, type, logo rules, licensing caveat.
-- `README.md` — setup, config, API.
+- `README.md` — setup, config, quick start.
 
 ## Commands
 
@@ -65,8 +69,12 @@ stop the process first or run `oni-daemon\target\debug\oni-daemon.exe` directly.
 | `oni-daemon/src/api.rs` | REST routes, SSE, token middleware. |
 | `oni-daemon/src/pwa.rs` | Embedded PWA assets, disk override, SPA fallback. |
 | `oni-daemon/src/bin/oni.rs` | CLI client: projects, tasks, dispatch, watch, logs, patch, merge. |
-| `oni-tui/src/` | Ratatui terminal UI: task list, detail, live log, patch, actions. |
-| `site/` | Static open-source landing page, deployed with GitHub Pages. |
+| `oni-tui/src/` | Ratatui terminal UI: task list, detail, live log, patch, actions, splash. |
+| `site/` | Static landing + docs hub, deployed with GitHub Pages. |
+| `site/assets/brand/` | Copies of the approved lockups, hannya and PWA screenshot for the site. |
+| `assets/brand/` | Source of truth for brand assets and the brand book. |
+| `docs/` | Architecture, API, TUI, MVP, brand, sandbox, FAQ and dogfood notes. |
+| `juniperus/docs/` | Router contract, pipeline and Oni integration. |
 | `oni-daemon/src/runner.rs` | Task state machine, agent spawn, log stream, verify + retry. |
 | `oni-daemon/src/git.rs` | Worktree, merge, commit, diff, slug/branch. |
 | `oni-daemon/src/router.rs` | Juniperus client, deterministic fallback, safety sanitization. |
@@ -108,8 +116,13 @@ stop the process first or run `oni-daemon\target\debug\oni-daemon.exe` directly.
 ## Testing a change
 
 - Unit tests: `cargo test`.
-- UI: build, run daemon, then load <http://127.0.0.1:7766> at 390×844 and
+- PWA: build, run the daemon, then load <http://127.0.0.1:7766> at 390×844 and
   desktop width. Check console/network errors.
+- TUI: run `oni` against a daemon with at least one task; check the splash,
+  task list/detail alignment, `?` help and `:` route preview at 80×24 and
+  120×36.
+- Landing: `npm run site`, then check `index.html`, `docs.html`, light/dark
+  themes and 390/1440 widths. `site/` is static and needs no build.
 - E2E smoke currently needs a local test repo with a fake agent; the daemon's
   own `cargo test` covers git parsing and branch naming.
 

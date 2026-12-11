@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Oni terminal dashboard</title>
+  <desc id="desc">A dark terminal UI with a task list, a selected review task, verification warning, diff stats and live log.</desc>
+  <rect width="1200" height="680" fill="#0b0b0c"/>
+
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14">
+    <text x="40" y="40" fill="#c9a227" font-size="18" font-weight="700">&#x25E4; ONI</text>
+    <text x="132" y="40" fill="#8b857a">v0.1.0</text>
+    <text x="220" y="40" fill="#c9a227">&#x25CF; daemon</text>
+    <text x="330" y="40" fill="#8b857a">&#x280B; 0 active</text>
+    <text x="448" y="40" fill="#c9a227">1 review</text>
+    <text x="940" y="40" fill="#675f52">updated 2s ago</text>
+
+    <text x="40" y="72" fill="#675f52">project</text>
+    <text x="108" y="72" fill="#f3efe6">all projects</text>
+    <text x="250" y="72" fill="#675f52">filter</text>
+    <text x="310" y="72" fill="#c9a227">REVIEW</text>
+    <text x="930" y="72" fill="#8b857a">12 tasks &#x00B7; 1 project</text>
+  </g>
+  <line x1="0" y1="90" x2="1200" y2="90" stroke="#24221d"/>
+
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14">
+    <text x="40" y="122" fill="#f3efe6" font-weight="700">TASKS</text>
+    <text x="112" y="122" fill="#675f52">ALL</text><text x="150" y="122" fill="#675f52">4</text>
+    <text x="184" y="122" fill="#675f52">ACT</text><text x="222" y="122" fill="#675f52">8</text>
+    <text x="256" y="122" fill="#c9a227">REV</text><text x="294" y="122" fill="#8b857a">1</text>
+    <text x="328" y="122" fill="#675f52">DONE</text><text x="378" y="122" fill="#675f52">3</text>
+    <text x="414" y="122" fill="#675f52">FAIL</text><text x="462" y="122" fill="#675f52">0</text>
+  </g>
+  <line x1="40" y1="140" x2="480" y2="140" stroke="#24221d"/>
+
+  <rect x="40" y="156" width="440" height="58" fill="#191815"/>
+  <rect x="40" y="156" width="3" height="58" fill="#c9a227"/>
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14">
+    <text x="54" y="178" fill="#8b857a">3f2a1b9c</text>
+    <text x="138" y="178" fill="#f3efe6">&#x25C6; REVIEW</text>
+    <text x="234" y="178" fill="#675f52">1/3</text>
+    <text x="270" y="178" fill="#e23b2e">!</text>
+    <text x="54" y="201" fill="#f3efe6">Add Path Guard section</text>
+    <text x="380" y="201" fill="#675f52">landing</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14">
+    <text x="54" y="244" fill="#8b857a">0340ad2d</text>
+    <text x="138" y="244" fill="#8b857a">&#x2713; MERGED</text>
+    <text x="234" y="244" fill="#675f52">2/3</text>
+    <text x="54" y="267" fill="#f3efe6">Path Guard section</text>
+    <text x="380" y="267" fill="#675f52">landing</text>
+
+    <text x="54" y="310" fill="#8b857a">afac645b</text>
+    <text x="138" y="310" fill="#f3efe6">&#x25C6; REVIEW</text>
+    <text x="234" y="310" fill="#675f52">1/2</text>
+    <text x="54" y="333" fill="#f3efe6">Add contact form</text>
+    <text x="380" y="333" fill="#675f52">landing</text>
+
+    <text x="54" y="376" fill="#8b857a">9a0b1c2d</text>
+    <text x="138" y="376" fill="#c9a227">&#x25CF; ACTING</text>
+    <text x="234" y="376" fill="#675f52">1/3</text>
+    <text x="54" y="399" fill="#f3efe6">Export GGUF v1</text>
+    <text x="380" y="399" fill="#675f52">juniperus</text>
+  </g>
+  <line x1="496" y1="110" x2="496" y2="590" stroke="#24221d"/>
+
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14">
+    <text x="528" y="132" fill="#f3efe6" font-size="18" font-weight="700">Verification guard demo</text>
+    <text x="528" y="160" fill="#f3efe6">&#x25C6; REVIEW</text>
+    <text x="608" y="160" fill="#8b857a">oni-demo-page</text>
+    <text x="738" y="160" fill="#675f52">&#x00B7;</text>
+    <text x="750" y="160" fill="#8b857a">OpenCode</text>
+    <text x="840" y="160" fill="#675f52">&#x00B7; attempt 1/3</text>
+
+    <text x="528" y="200" fill="#675f52">branch</text>
+    <text x="640" y="200" fill="#f3efe6">oni/verification-guard-demo</text>
+    <text x="528" y="226" fill="#675f52">base</text>
+    <text x="640" y="226" fill="#f3efe6">main</text>
+    <text x="528" y="252" fill="#675f52">acceptance</text>
+    <text x="640" y="252" fill="#f3efe6">node verify.mjs</text>
+    <text x="528" y="278" fill="#675f52">updated</text>
+    <text x="640" y="278" fill="#f3efe6">2026-11-24T00:01:00Z</text>
+
+    <rect x="528" y="302" width="2" height="54" fill="#e23b2e"/>
+    <text x="544" y="322" fill="#e23b2e" font-weight="700">! verification files changed</text>
+    <text x="780" y="322" fill="#8b857a">verify.mjs</text>
+    <text x="544" y="344" fill="#e23b2e">merge blocked &#x00B7; press a to accept explicitly</text>
+
+    <text x="528" y="390" fill="#675f52">changes</text>
+    <text x="600" y="390" fill="#f3efe6">1 files</text>
+    <text x="676" y="390" fill="#c9a227">+38</text>
+    <text x="716" y="390" fill="#e23b2e">-2</text>
+    <text x="752" y="390" fill="#675f52">v patch</text>
+
+    <text x="528" y="420" fill="#675f52">log</text>
+    <text x="564" y="420" fill="#675f52">7-14/14</text>
+    <line x1="528" y1="430" x2="1160" y2="430" stroke="#24221d"/>
+
+    <text x="528" y="456" fill="#e23b2e">== attempt 1/3 &#x00B7; opencode ==</text>
+    <text x="528" y="480" fill="#cfc9bc">reading src/app/verify.tsx</text>
+    <text x="528" y="504" fill="#cfc9bc">editing src/app/verify.tsx</text>
+    <text x="528" y="528" fill="#c9a227">== verify &#x00B7; node verify.mjs ==</text>
+    <text x="528" y="552" fill="#cfc9bc">verify: feature.txt ok</text>
+    <text x="528" y="576" fill="#e23b2e">== warn ==</text>
+
+    <text x="528" y="608" fill="#675f52">next</text>
+    <rect x="562" y="594" width="20" height="20" fill="#c9a227"/>
+    <text x="568" y="609" fill="#0b0b0c" font-weight="700">m</text>
+    <text x="588" y="608" fill="#8b857a">merge</text>
+    <text x="646" y="608" fill="#8b857a">v patch</text>
+    <text x="716" y="608" fill="#8b857a">a accept</text>
+    <text x="788" y="608" fill="#8b857a">d discard</text>
+  </g>
+
+  <line x1="0" y1="620" x2="1200" y2="620" stroke="#24221d"/>
+  <g font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="13" fill="#675f52">
+    <text x="40" y="650">j/k <tspan fill="#675f52">move</tspan></text>
+    <text x="140" y="650">Tab <tspan fill="#675f52">filter</tspan></text>
+    <text x="240" y="650">f <tspan fill="#675f52">search</tspan></text>
+    <text x="330" y="650">p <tspan fill="#675f52">project</tspan></text>
+    <text x="430" y="650" fill="#c9a227">: <tspan fill="#675f52">route</tspan></text>
+    <text x="520" y="650">v <tspan fill="#675f52">patch</tspan></text>
+    <text x="610" y="650">? <tspan fill="#675f52">help</tspan></text>
+    <text x="700" y="650">q <tspan fill="#675f52">quit</tspan></text>
+  </g>
+</svg>

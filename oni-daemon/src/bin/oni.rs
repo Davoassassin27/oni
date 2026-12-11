@@ -38,7 +38,7 @@ struct Cli {
 enum Command {
     /// Open the interactive terminal UI (default when no command is given)
     Tui {
-        /// Skip the TerminalTextEffects intro
+        /// Skip the pixel hannya intro
         #[arg(long)]
         no_intro: bool,
         /// Refresh interval in seconds

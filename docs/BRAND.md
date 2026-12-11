@@ -1,7 +1,7 @@
 # ONI — Sistema de marca para producto
 
-Fuente de verdad: `images/30..40-ONI-brand-book-*.jpg` y los SVG en
-`images/svg/`. Este documento traduce el brand book a tokens y reglas de UI.
+Fuente de verdad: `assets/brand/30..40-ONI-brand-book-*.jpg` y los SVG en
+`assets/brand/svg/`. Este documento traduce el brand book a tokens y reglas de UI.
 
 ## 1. Paleta
 
@@ -110,7 +110,7 @@ Copiar a `clients/pwa/public/brand/` solo los necesarios:
 - `25-ONI-hero-horizontal.svg` → README/hero.
 - PNGs `19–25` → manifest, apple-touch, favicons.
 
-Los originales quedan en `images/` como fuente de verdad.
+Los originales quedan en `assets/brand/` como fuente de verdad.
 
 ## 7. Licencia y autoría
 

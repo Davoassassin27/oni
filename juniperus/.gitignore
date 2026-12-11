@@ -1,3 +1,15 @@
+# Entorno de Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Variables de entorno secretas
+.env
+
 # Datos y modelos pesados (no van a Git)
 data/raw/*
 data/processed/*

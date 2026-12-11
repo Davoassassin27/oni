@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://davoassassin27.github.io/oni/docs.html
+    about: Read the quick start, architecture, API, TUI and FAQ first.
+  - name: Security report
+    url: https://github.com/Davoassassin27/oni/security/policy
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Questions and ideas
+    url: https://github.com/Davoassassin27/oni/discussions
+    about: Ask a question or share a workflow.

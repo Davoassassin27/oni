@@ -148,11 +148,14 @@ inference.
 | oracle (gold labels) | 190 | 100% | 100% | 100% | 100% | 0 | 0 ms | 0 ms |
 
 The oracle result is a contract check, not a model claim. The v1 beats the
-rules baseline on intent (89.5% vs 73.7%) and exact match (85.3% vs 73.7%). The
-4 safety violations are task actions without `task_ref`; Oni degrades those to
-`needs_human` and never executes them. The full report is published in this
-model repository as `eval/report.md` (per-intent metrics, field accuracy,
-confusion matrix and failure samples).
+rules baseline on intent (89.5% vs 73.7%) and exact match (85.3% vs 73.7%).
+The safety counter is strict: a task action without `task_ref` counts as a
+violation even when the model falls back to `unknown`. All 4 violations are
+requests that named a task by title; the model returned `unknown` with no
+`task_ref`, so the decision stayed `needs_human` and no unsafe action was
+proposed. The full report is published in this model repository as
+`eval/report.md` (per-intent metrics, field accuracy, confusion matrix and
+failure samples).
 
 ## Safety invariants
 

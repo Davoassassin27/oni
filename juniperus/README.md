@@ -166,10 +166,12 @@ Sobre el test set sintético (190 ejemplos):
 
 El `oracle` valida el harness, no el modelo. El `mock` es el fallback real de
 Oni cuando el SLM no está. El v1 supera al mock en intención (89.5% vs 73.7%) y
-exact match (85.3% vs 73.7%). Tiene 4 violaciones de seguridad en el test: son
-acciones de tarea sin `task_ref`, que Oni degrada a `needs_human`; no se
-ejecutan. El reporte completo está en `reports/llama-v1` localmente y en la
-model card de Hugging Face.
+exact match (85.3% vs 73.7%). El contador de seguridad es estricto: una acción
+de tarea sin `task_ref` cuenta como violación incluso si el modelo cae en
+`unknown`. Las 4 violaciones son pedidos que nombran una tarea por título; el
+modelo devolvió `unknown` sin `task_ref`, la decisión quedó en `needs_human` y
+no se propuso ninguna acción insegura. El reporte completo está en
+`reports/llama-v1` localmente y en la model card de Hugging Face.
 
 El bench del SLM se corre con `--engine llama` o `--engine transformers` y deja
 `report.md` + `report.json` con matriz de confusión, accuracy por campo y
